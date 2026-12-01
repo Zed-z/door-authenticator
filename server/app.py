@@ -1,9 +1,9 @@
 #region Moduły
-from flask import Flask,render_template,request,redirect,url_for,make_response,flash,get_flashed_messages
+from flask import Flask,render_template,request,redirect,url_for,make_response,flash,get_flashed_messages,session
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy import desc
-from flask_babel import gettext, ngetext
+from flask_babel import gettext,Babel,get_locale
 import random
 import time
 import bcrypt
@@ -11,10 +11,23 @@ import bcrypt
 from datetime import datetime
 #endregion
 
+def get_locale():
+    lang = session.get('lang')
+    if lang in app.config['LANGUAGES']:
+        return lang
+    return request.accept_languages.best_match(app.config['LANGUAGES'])
+
+
+
 # Utworzenie obiektu flask
 app = Flask(__name__)
+babel = Babel(app, locale_selector=get_locale)
+babel.init_app(app, locale_selector=get_locale)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
+app.config['BABEL_DEFAULT_LOCALE'] = 'en'
+app.config['LANGUAGES'] = ['en', 'pl']
 app.secret_key = '!@#$%^&*()!@#$%^&*()!@#$%^&*()'
+
 
 # Komunikaty z błędami
 errors = {
@@ -762,6 +775,7 @@ def create_db():
     return redirect(url_for("root"))
 
 
+
 # Inicjalizacja serwera
 if __name__ == '__main__':
     print("Setting up...")
@@ -775,3 +789,6 @@ if __name__ == '__main__':
         db.session.commit()
 
     app.run(host='0.0.0.0')
+
+#region tłumaczenia ------------------------------------------------------------------------------------------
+
