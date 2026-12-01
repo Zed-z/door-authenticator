@@ -64,12 +64,57 @@ class Config():
 			"bind_no_user_1":			"Rej. nieudana!",
 			"bind_no_user_2":			"Użyt. nie istn.!",
 		}
+		self.lang_en = {
+			"welcome_1":				"-- Door System--",
+			"welcome_2":				" CARD  //  CODE ",
+
+			"code_controls":			"* OK    # CANCEL",
+			"code_loading":				"Please wait...",
+			"code_wrong_1":				"Access denied!",
+			"code_wrong_2":				"Invalid code!",
+
+			"code_no_user_1":			"Access denied!",
+			"code_no_user_2":			"No such user!",
+
+			"card_loading":				"Please wait...",
+			"card_wrong_1":				"Access denied!",
+			"card_wrong_2":				"Invalid card!",
+
+			"outside_hours_1":			"Access denied!",
+			"outside_hours_2":			"Outside hours!",
+
+			"user_limit_1":				"Access denied!",
+			"user_limit_2":				"User limit!",
+
+			"not_in_room_1":			"Access denied!",
+			"not_in_room_2":			"Not in room!",
+
+			"unknown_error_1":			"Access denied!",
+			"unknown_error_2":			"Unknown error!",
+
+			"card_bind_1":				"Tap card",
+			"card_bind_2":				"to bind user...",
+
+			"auth_ok_1":				"Hi, {name}!",
+			"auth_ok_2":				"Door opened.",
+
+			"bind_fail_generic_1":		"Reg. failed!",
+			"bind_fail_generic_2":		"Try again!",
+
+			"bind_fail_inuse_1":		"Reg. failed!",
+			"bind_fail_inuse_2":		"Card in use!",
+
+			"bind_no_user_1":			"Reg. failed!",
+			"bind_no_user_2":			"No such user!",
+		}
 
 		# Ustawienie aktywnego języka
 		if lang == "pl":
 			self.lang = self.lang_pl
+		if lang == "en":
+			self.lang = self.lang_en
 		else:
-			self.lang = self.lang_pl
+			self.lang = self.lang_en
 
 #endregion ---------------------------------------------------------------------
 
@@ -85,7 +130,7 @@ LCD_queue_exit = queue.Queue()
 door_queue = queue.Queue()
 
 # Obiekt konfiguracji
-config = Config("pl")
+config = Config("en")
 
 # Dane sesji
 session = requests.Session() # Obiekt sesji, m.in. na ciasteczka
