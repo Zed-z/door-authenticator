@@ -7,160 +7,165 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-01 19:25+0100\n"
+"POT-Creation-Date: 2026-12-01 19:59+0100\n"
 "PO-Revision-Date: 2026-12-01 18:30+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
 "Language-Team: en <LL@li.org>\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app.py:21
+#: app.py:34
 msgid "Ten adres przyjmuje tylko POST!"
 msgstr "This address only accepts POST!"
 
-#: app.py:22
+#: app.py:35
 msgid "Dostęp tylko dla administratorów!"
 msgstr "Access only for administrators!"
 
-#: app.py:23
+#: app.py:36
 msgid "Nieznany błąd!"
 msgstr "Unknown error!"
 
-#: app.py:24
+#: app.py:37
 msgid "Niepoprawna karta!"
 msgstr "Invalid card!"
 
-#: app.py:25
+#: app.py:38
 msgid "Niepoprawny kod!"
 msgstr "Incorrect code!"
 
-#: app.py:26
+#: app.py:39
 msgid "Limit użytkowników osiągnięty!"
 msgstr "User limit reached!"
 
-#: app.py:27
+#: app.py:40
 msgid "Użytkownik nie jest w środku!"
 msgstr "User is not inside!"
 
-#: app.py:28
+#: app.py:41
 msgid "Karta w użyciu przez kogoś innego!"
 msgstr "Card in use by someone else!"
 
-#: app.py:29
+#: app.py:42
 msgid "Nie podano użytkownika!"
 msgstr "User not specified!"
 
-#: app.py:30
+#: app.py:43
 msgid "Nie ma takiego użytkownika!"
 msgstr "There is no such user!"
 
-#: app.py:31
+#: app.py:44
 msgid "Poza dopuszczalnymi godzinami!"
 msgstr "Outside permitted hours!"
 
-#: app.py:70
+#: app.py:83
 #, python-format
 msgid "Registered user %(name)s"
 msgstr "Registered user %(name)s"
 
-#: app.py:151
+#: app.py:164
 msgid "could not fetch log"
 msgstr "could not fetch log"
 
-#: app.py:155 app.py:170
+#: app.py:168 app.py:183
 #, python-format
 msgid "deleted user (%(id)s)"
 msgstr "deleted user (%(id)s)"
 
-#: app.py:175 templates/admin.html:174
+#: app.py:188 templates/admin.html:174
 msgid "Poniedziałek"
 msgstr "Monday"
 
-#: app.py:175 templates/admin.html:175
+#: app.py:188 templates/admin.html:175
 msgid "Wtorek"
 msgstr "Tuesday"
 
-#: app.py:175 templates/admin.html:176
+#: app.py:188 templates/admin.html:176
 msgid "Środa"
 msgstr "Wednesday"
 
-#: app.py:175 templates/admin.html:177
+#: app.py:188 templates/admin.html:177
 msgid "Czwartek"
 msgstr "Thursday"
 
-#: app.py:175 templates/admin.html:178
+#: app.py:188 templates/admin.html:178
 msgid "Piątek"
 msgstr "Friday"
 
-#: app.py:175 templates/admin.html:179
+#: app.py:188 templates/admin.html:179
 msgid "Sobota"
 msgstr "Saturday"
 
-#: app.py:175 templates/admin.html:180
+#: app.py:188 templates/admin.html:180
 msgid "Niedziela"
 msgstr "Sunday"
 
-#: app.py:231
+#: app.py:218
+#, fuzzy
+msgid "<Nieznany użytkownik>"
+msgstr "User not specified!"
+
+#: app.py:244
 msgid " zalogował się"
 msgstr " logged in"
 
-#: app.py:251
+#: app.py:264
 msgid "Niepowodzenie logowania!"
 msgstr "Login failed!"
 
-#: app.py:369
+#: app.py:382
 msgid "Zmieniono konfigurację."
 msgstr "Configuration changed."
 
-#: app.py:393
+#: app.py:406
 msgid "Niewłaściwy przedział czasu!"
 msgstr "Wrong time period!"
 
-#: app.py:402
+#: app.py:415
 msgid " dodał uprawnienia "
 msgstr " added permissions "
 
-#: app.py:406
+#: app.py:419
 msgid "Nadano uprawnienia."
 msgstr "Permissions granted."
 
-#: app.py:410
+#: app.py:423
 msgid "Nie udało się nadać uprawnień!"
 msgstr "Failed to grant permissions!"
 
-#: app.py:437
+#: app.py:450
 msgid "Odebrano uprawnienia."
 msgstr "Permissions revoked."
 
-#: app.py:442
+#: app.py:455
 msgid "Nie udało się odebrać uprawnień!"
 msgstr "Failed to revoke privileges!"
 
-#: app.py:472
+#: app.py:485
 msgid " dodał użytkownika "
 msgstr " added a user "
 
-#: app.py:476
+#: app.py:489
 msgid "Dodano pracownika."
 msgstr "Employee added."
 
-#: app.py:481
+#: app.py:494
 msgid "Nie udało się dodać pracownika!"
 msgstr "Failed to add employee!"
 
-#: app.py:503
+#: app.py:516
 msgid " usunął użytkownika "
 msgstr " deleted the user "
 
-#: app.py:507
+#: app.py:520
 msgid "Usunięto pracownika."
 msgstr "Employee removed."
 
-#: app.py:512
+#: app.py:525
 msgid "Nie udało się usunąć pracownika!"
 msgstr "Failed to remove employee!"
 
@@ -282,7 +287,9 @@ msgstr "Log in"
 
 #: templates/index.html:30
 msgid "Nie posiadasz konta w systemie? Poproś administratora o utworzenie go."
-msgstr "You don't have an account in the system? Ask your administrator to create it."
+msgstr ""
+"You don't have an account in the system? Ask your administrator to create"
+" it."
 
 #: templates/user.html:18
 msgid "Witaj,"
@@ -299,3 +306,4 @@ msgstr "One-time code:"
 #: templates/user.html:30
 msgid "Kod rejestracji karty:"
 msgstr "Card registration code:"
+

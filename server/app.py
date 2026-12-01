@@ -11,11 +11,11 @@ import bcrypt
 from datetime import datetime
 #endregion
 
-def get_locale():
-    lang = session.get('lang')
-    if lang in app.config['LANGUAGES']:
-        return lang
-    return request.accept_languages.best_match(app.config['LANGUAGES'])
+# def get_locale():
+#     lang = session.get('lang')
+#     if lang in app.config['LANGUAGES']:
+#         return lang
+#     return request.accept_languages.best_match(app.config['LANGUAGES'])
 
 
 
@@ -215,7 +215,7 @@ class user_presence(db.Model):
     def user_name(self):
         user = users.query.filter(users.id == self.user_id).first()
         if user == None:
-            return "<Nieznany użytkownik>"
+            return gettext(u'<Nieznany użytkownik>')
         return f"{user.display_name} ({user.name})"
 
     @property

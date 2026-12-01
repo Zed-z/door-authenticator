@@ -7,160 +7,166 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-01 19:25+0100\n"
+"POT-Creation-Date: 2026-12-01 19:59+0100\n"
 "PO-Revision-Date: 2026-12-01 18:32+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
 "Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && "
+"(n%100<12 || n%100>14) ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2;\n"
-"MIME-Version: 1.0\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app.py:21
+#: app.py:34
 msgid "Ten adres przyjmuje tylko POST!"
 msgstr "Ten adres przyjmuje tylko POST!"
 
-#: app.py:22
+#: app.py:35
 msgid "Dostęp tylko dla administratorów!"
 msgstr "Dostęp tylko dla administratorów!"
 
-#: app.py:23
+#: app.py:36
 msgid "Nieznany błąd!"
 msgstr "Nieznany błąd!"
 
-#: app.py:24
+#: app.py:37
 msgid "Niepoprawna karta!"
 msgstr "Niepoprawna karta!"
 
-#: app.py:25
+#: app.py:38
 msgid "Niepoprawny kod!"
 msgstr "Niepoprawny kod!"
 
-#: app.py:26
+#: app.py:39
 msgid "Limit użytkowników osiągnięty!"
 msgstr "Limit użytkowników osiągnięty!"
 
-#: app.py:27
+#: app.py:40
 msgid "Użytkownik nie jest w środku!"
 msgstr "Użytkownik nie jest w środku!"
 
-#: app.py:28
+#: app.py:41
 msgid "Karta w użyciu przez kogoś innego!"
 msgstr "Karta w użyciu przez kogoś innego!"
 
-#: app.py:29
+#: app.py:42
 msgid "Nie podano użytkownika!"
 msgstr "Nie podano użytkownika!"
 
-#: app.py:30
+#: app.py:43
 msgid "Nie ma takiego użytkownika!"
 msgstr "Nie ma takiego użytkownika!"
 
-#: app.py:31
+#: app.py:44
 msgid "Poza dopuszczalnymi godzinami!"
 msgstr "Poza dopuszczalnymi godzinami!"
 
-#: app.py:70
+#: app.py:83
 #, python-format
 msgid "Registered user %(name)s"
 msgstr "Registered user %(name)s"
 
-#: app.py:151
+#: app.py:164
 msgid "could not fetch log"
 msgstr "could not fetch log"
 
-#: app.py:155 app.py:170
+#: app.py:168 app.py:183
 #, python-format
 msgid "deleted user (%(id)s)"
 msgstr "deleted user (%(id)s)"
 
-#: app.py:175 templates/admin.html:174
+#: app.py:188 templates/admin.html:174
 msgid "Poniedziałek"
 msgstr "Poniedziałek"
 
-#: app.py:175 templates/admin.html:175
+#: app.py:188 templates/admin.html:175
 msgid "Wtorek"
 msgstr "Wtorek"
 
-#: app.py:175 templates/admin.html:176
+#: app.py:188 templates/admin.html:176
 msgid "Środa"
 msgstr "Środa"
 
-#: app.py:175 templates/admin.html:177
+#: app.py:188 templates/admin.html:177
 msgid "Czwartek"
 msgstr "Czwartek"
 
-#: app.py:175 templates/admin.html:178
+#: app.py:188 templates/admin.html:178
 msgid "Piątek"
 msgstr "Piątek"
 
-#: app.py:175 templates/admin.html:179
+#: app.py:188 templates/admin.html:179
 msgid "Sobota"
 msgstr "Sobota"
 
-#: app.py:175 templates/admin.html:180
+#: app.py:188 templates/admin.html:180
 msgid "Niedziela"
 msgstr "Niedziela"
 
-#: app.py:231
+#: app.py:218
+#, fuzzy
+msgid "<Nieznany użytkownik>"
+msgstr "Nie podano użytkownika!"
+
+#: app.py:244
 msgid " zalogował się"
 msgstr " zalogował się"
 
-#: app.py:251
+#: app.py:264
 msgid "Niepowodzenie logowania!"
 msgstr "Niepowodzenie logowania!"
 
-#: app.py:369
+#: app.py:382
 msgid "Zmieniono konfigurację."
 msgstr "Zmieniono konfigurację."
 
-#: app.py:393
+#: app.py:406
 msgid "Niewłaściwy przedział czasu!"
 msgstr "Niewłaściwy przedział czasu!"
 
-#: app.py:402
+#: app.py:415
 msgid " dodał uprawnienia "
 msgstr " dodał uprawnienia "
 
-#: app.py:406
+#: app.py:419
 msgid "Nadano uprawnienia."
 msgstr "Nadano uprawnienia."
 
-#: app.py:410
+#: app.py:423
 msgid "Nie udało się nadać uprawnień!"
 msgstr "Nie udało się nadać uprawnień!"
 
-#: app.py:437
+#: app.py:450
 msgid "Odebrano uprawnienia."
 msgstr "Odebrano uprawnienia."
 
-#: app.py:442
+#: app.py:455
 msgid "Nie udało się odebrać uprawnień!"
 msgstr "Nie udało się odebrać uprawnień!"
 
-#: app.py:472
+#: app.py:485
 msgid " dodał użytkownika "
 msgstr " dodał użytkownika "
 
-#: app.py:476
+#: app.py:489
 msgid "Dodano pracownika."
 msgstr "Dodano pracownika."
 
-#: app.py:481
+#: app.py:494
 msgid "Nie udało się dodać pracownika!"
 msgstr "Nie udało się dodać pracownika!"
 
-#: app.py:503
+#: app.py:516
 msgid " usunął użytkownika "
 msgstr " usunął użytkownika "
 
-#: app.py:507
+#: app.py:520
 msgid "Usunięto pracownika."
 msgstr "Usunięto pracownika."
 
-#: app.py:512
+#: app.py:525
 msgid "Nie udało się usunąć pracownika!"
 msgstr "Nie udało się usunąć pracownika!"
 
@@ -299,3 +305,4 @@ msgstr "Kod jednorazowy:"
 #: templates/user.html:30
 msgid "Kod rejestracji karty:"
 msgstr "Kod rejestracji karty:"
+
