@@ -3,7 +3,7 @@ from flask import Flask,render_template,request,redirect,url_for,make_response,f
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy import desc
-from flask_babel import gettext,Babel,get_locale
+from flask_babel import gettext,Babel, get_locale
 import random
 import time
 import bcrypt
@@ -11,11 +11,11 @@ import bcrypt
 from datetime import datetime
 #endregion
 
-# def get_locale():
-#     lang = session.get('lang')
-#     if lang in app.config['LANGUAGES']:
-#         return lang
-#     return request.accept_languages.best_match(app.config['LANGUAGES'])
+def get_locale():
+    lang = session.get('lang')
+    if lang in app.config['LANGUAGES']:
+        return lang
+    return request.accept_languages.best_match(app.config['LANGUAGES'])
 
 
 
