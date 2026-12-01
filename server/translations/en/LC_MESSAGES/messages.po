@@ -1,0 +1,301 @@
+# English translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-01 19:25+0100\n"
+"PO-Revision-Date: 2026-12-01 18:30+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: app.py:21
+msgid "Ten adres przyjmuje tylko POST!"
+msgstr "This address only accepts POST!"
+
+#: app.py:22
+msgid "Dostęp tylko dla administratorów!"
+msgstr "Access only for administrators!"
+
+#: app.py:23
+msgid "Nieznany błąd!"
+msgstr "Unknown error!"
+
+#: app.py:24
+msgid "Niepoprawna karta!"
+msgstr "Invalid card!"
+
+#: app.py:25
+msgid "Niepoprawny kod!"
+msgstr "Incorrect code!"
+
+#: app.py:26
+msgid "Limit użytkowników osiągnięty!"
+msgstr "User limit reached!"
+
+#: app.py:27
+msgid "Użytkownik nie jest w środku!"
+msgstr "User is not inside!"
+
+#: app.py:28
+msgid "Karta w użyciu przez kogoś innego!"
+msgstr "Card in use by someone else!"
+
+#: app.py:29
+msgid "Nie podano użytkownika!"
+msgstr "User not specified!"
+
+#: app.py:30
+msgid "Nie ma takiego użytkownika!"
+msgstr "There is no such user!"
+
+#: app.py:31
+msgid "Poza dopuszczalnymi godzinami!"
+msgstr "Outside permitted hours!"
+
+#: app.py:70
+#, python-format
+msgid "Registered user %(name)s"
+msgstr "Registered user %(name)s"
+
+#: app.py:151
+msgid "could not fetch log"
+msgstr "could not fetch log"
+
+#: app.py:155 app.py:170
+#, python-format
+msgid "deleted user (%(id)s)"
+msgstr "deleted user (%(id)s)"
+
+#: app.py:175 templates/admin.html:174
+msgid "Poniedziałek"
+msgstr "Monday"
+
+#: app.py:175 templates/admin.html:175
+msgid "Wtorek"
+msgstr "Tuesday"
+
+#: app.py:175 templates/admin.html:176
+msgid "Środa"
+msgstr "Wednesday"
+
+#: app.py:175 templates/admin.html:177
+msgid "Czwartek"
+msgstr "Thursday"
+
+#: app.py:175 templates/admin.html:178
+msgid "Piątek"
+msgstr "Friday"
+
+#: app.py:175 templates/admin.html:179
+msgid "Sobota"
+msgstr "Saturday"
+
+#: app.py:175 templates/admin.html:180
+msgid "Niedziela"
+msgstr "Sunday"
+
+#: app.py:231
+msgid " zalogował się"
+msgstr " logged in"
+
+#: app.py:251
+msgid "Niepowodzenie logowania!"
+msgstr "Login failed!"
+
+#: app.py:369
+msgid "Zmieniono konfigurację."
+msgstr "Configuration changed."
+
+#: app.py:393
+msgid "Niewłaściwy przedział czasu!"
+msgstr "Wrong time period!"
+
+#: app.py:402
+msgid " dodał uprawnienia "
+msgstr " added permissions "
+
+#: app.py:406
+msgid "Nadano uprawnienia."
+msgstr "Permissions granted."
+
+#: app.py:410
+msgid "Nie udało się nadać uprawnień!"
+msgstr "Failed to grant permissions!"
+
+#: app.py:437
+msgid "Odebrano uprawnienia."
+msgstr "Permissions revoked."
+
+#: app.py:442
+msgid "Nie udało się odebrać uprawnień!"
+msgstr "Failed to revoke privileges!"
+
+#: app.py:472
+msgid " dodał użytkownika "
+msgstr " added a user "
+
+#: app.py:476
+msgid "Dodano pracownika."
+msgstr "Employee added."
+
+#: app.py:481
+msgid "Nie udało się dodać pracownika!"
+msgstr "Failed to add employee!"
+
+#: app.py:503
+msgid " usunął użytkownika "
+msgstr " deleted the user "
+
+#: app.py:507
+msgid "Usunięto pracownika."
+msgstr "Employee removed."
+
+#: app.py:512
+msgid "Nie udało się usunąć pracownika!"
+msgstr "Failed to remove employee!"
+
+#: templates/admin.html:18
+msgid "Witaj, "
+msgstr "Hello, "
+
+#: templates/admin.html:27
+msgid "Kod jednorazowy: "
+msgstr "One-time code: "
+
+#: templates/admin.html:30
+msgid "Kod rejestracji karty: "
+msgstr "Card registration code: "
+
+#: templates/admin.html:36
+msgid "Aktualnie w pomieszczeniu:"
+msgstr "Currently in the room:"
+
+#: templates/admin.html:39 templates/admin.html:139
+msgid "Użytkownik"
+msgstr "User"
+
+#: templates/admin.html:40
+msgid "Pobyt od"
+msgstr "Stay from"
+
+#: templates/admin.html:56
+msgid "Konfiguracja:"
+msgstr "Configuration:"
+
+#: templates/admin.html:58
+msgid "Limit osób: "
+msgstr "Person limit: "
+
+#: templates/admin.html:62
+msgid "Generuj kody jednorazowe"
+msgstr "Generate one-time codes"
+
+#: templates/admin.html:65
+msgid "Czas kodów jednorazowych: "
+msgstr "Time of one-time codes: "
+
+#: templates/admin.html:77
+msgid "Wprowadź zmiany"
+msgstr "Make changes"
+
+#: templates/admin.html:106
+msgid "Usuń"
+msgstr "Delete"
+
+#: templates/admin.html:106
+msgid "Nie można usunąć innych administratorów!"
+msgstr "Other admins cannot be removed!"
+
+#: templates/admin.html:119 templates/index.html:20
+msgid "Nazwa Użytkownika"
+msgstr "Username"
+
+#: templates/admin.html:121
+msgid "Imię i Nazwisko"
+msgstr "Name and Surname"
+
+#: templates/admin.html:123 templates/index.html:23
+msgid "Hasło"
+msgstr "Password"
+
+#: templates/admin.html:127
+msgid "Uprawnienia administratora"
+msgstr "Administrator permissions"
+
+#: templates/admin.html:130
+msgid "Zajerestruj"
+msgstr "Register"
+
+#: templates/admin.html:136 templates/user.html:36
+msgid "Prawa dostępu:"
+msgstr "Access rights:"
+
+#: templates/admin.html:140 templates/user.html:39
+msgid "Dzień tygodnia"
+msgstr "Day of the week"
+
+#: templates/admin.html:141 templates/user.html:40
+msgid "Godziny"
+msgstr "Hours"
+
+#: templates/admin.html:173
+msgid "Wybierz..."
+msgstr "Choose..."
+
+#: templates/admin.html:183
+msgid "Godziny dostępu:"
+msgstr "Access hours:"
+
+#: templates/admin.html:191 templates/user.html:56
+msgid "Log aktywności:"
+msgstr "Activity log:"
+
+#: templates/admin.html:205
+msgid "(brak)"
+msgstr "(lack)"
+
+#: templates/index.html:5
+msgid "Logowanie do systemu drzwi"
+msgstr "Login to the door system"
+
+#: templates/index.html:18
+msgid "Zaloguj się:"
+msgstr "Log in:"
+
+#: templates/index.html:26
+msgid "password"
+msgstr "password"
+
+#: templates/index.html:28
+msgid "Zaloguj się"
+msgstr "Log in"
+
+#: templates/index.html:30
+msgid "Nie posiadasz konta w systemie? Poproś administratora o utworzenie go."
+msgstr "You don't have an account in the system? Ask your administrator to create it."
+
+#: templates/user.html:18
+msgid "Witaj,"
+msgstr "Hello,"
+
+#: templates/user.html:20
+msgid "Wyloguj się"
+msgstr "Log out"
+
+#: templates/user.html:27
+msgid "Kod jednorazowy:"
+msgstr "One-time code:"
+
+#: templates/user.html:30
+msgid "Kod rejestracji karty:"
+msgstr "Card registration code:"

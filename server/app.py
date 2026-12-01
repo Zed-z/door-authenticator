@@ -3,7 +3,7 @@ from flask import Flask,render_template,request,redirect,url_for,make_response,f
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy import desc
-
+from flask_babel import gettext, ngetext
 import random
 import time
 import bcrypt
@@ -18,17 +18,17 @@ app.secret_key = '!@#$%^&*()!@#$%^&*()!@#$%^&*()'
 
 # Komunikaty z błędami
 errors = {
-    "post_only":                ("Ten adres przyjmuje tylko POST!",     400),
-    "admin_only":               ("Dostęp tylko dla administratorów!",   499),
-    "unknown_error":            ("Nieznany błąd!",                      400),
-    "invalid_card":             ("Niepoprawna karta!",                  420),
-    "invalid_code":             ("Niepoprawny kod!",                    424),
-    "user_limit_reached":       ("Limit użytkowników osiągnięty!",      421),
-    "user_not_in_room":         ("Użytkownik nie jest w środku!",       422),
-    "card_already_in_use":      ("Karta w użyciu przez kogoś innego!",  431),
-    "noone_to_bind":            ("Nie podano użytkownika!",             432),
-    "user_doesnt_exist":        ("Nie ma takiego użytkownika!",         433),
-    "outside_access_hours":     ("Poza dopuszczalnymi godzinami!",      423)
+    "post_only":                (gettext(u'Ten adres przyjmuje tylko POST!'),     400),
+    "admin_only":               (gettext(u'Dostęp tylko dla administratorów!'),   499),
+    "unknown_error":            (gettext(u'Nieznany błąd!'),                      400),
+    "invalid_card":             (gettext(u'Niepoprawna karta!'),                  420),
+    "invalid_code":             (gettext(u'Niepoprawny kod!'),                    424),
+    "user_limit_reached":       (gettext(u'Limit użytkowników osiągnięty!'),      421),
+    "user_not_in_room":         (gettext(u'Użytkownik nie jest w środku!'),       422),
+    "card_already_in_use":      (gettext(u'Karta w użyciu przez kogoś innego!'),  431),
+    "noone_to_bind":            (gettext(u'Nie podano użytkownika!'),             432),
+    "user_doesnt_exist":        (gettext(u'Nie ma takiego użytkownika!'),         433),
+    "outside_access_hours":     (gettext(u'Poza dopuszczalnymi godzinami!'),      423)
 }
 
 
@@ -67,7 +67,7 @@ def user_register(name, password, display_name, type, card_id):
     db.session.add(user)
     db.session.commit()
 
-    print(f"Registered user {name}")
+    print(gettext(f"Registered user %(name)s", name=name))
     return user
 
 # Funkcja do logowania użytkownika
@@ -148,11 +148,11 @@ class logs(db.Model):
         try:
             return 'user' % self.user.id % 'has "' % self.message % '" at' % self.time_stamp
         except:
-            return 'could not fetch log'
+            return gettext(u'could not fetch log')
 
     def __str__(self):
         user = users.query.filter(users.id == self.user_id).first()
-        if user is None: user = users(display_name=f"deleted user ({self.user_id})")
+        if user is None: user = users(display_name=gettext('deleted user (%(id)s)', id=self.user_id ))
 
         return f"[{str(datetime.utcfromtimestamp(self.time_stamp))}] {user.display_name} {self.message}"
 
@@ -167,12 +167,12 @@ class access_hours(db.Model):
     @property
     def user_name(self):
         user = users.query.filter(users.id == self.user_id).first()
-        if user is None: user = users(display_name=f"deleted user ({self.user_id})")
+        if user is None: user = users(display_name=gettext('deleted user (%(id)s)', id=self.user_id ))
         return user.display_name
 
     @property
     def week_day_name(self):
-        week_days = ["","Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela"]
+        week_days = ["",gettext(u'Poniedziałek'), gettext(u'Wtorek'), gettext(u'Środa'), gettext(u'Czwartek'), gettext(u'Piątek'), gettext(u'Sobota'), gettext(u'Niedziela')]
         return week_days[self.week_day]
 
     @property
@@ -228,7 +228,7 @@ def root():
             assert(user != None)
 
             # Odnotuj zdarzenie
-            log = logs(user_id=user.id,time_stamp=time.time(), message=" zalogował się")
+            log = logs(user_id=user.id,time_stamp=time.time(), message=gettext(u' zalogował się'))
 
             # Przekieruj na stronę administratora
             if user.type == "A":
@@ -248,7 +248,7 @@ def root():
 
         except Exception as e:
             print(e)
-            flash('Niepowodzenie logowania!', "error")
+            flash(gettext(u'Niepowodzenie logowania!'), "error")
             return redirect(url_for("root"))
 
     # Wyszukaj konfigurację
@@ -366,7 +366,7 @@ def configure():
     configuration.generate_codes = 1 if request.form.get('generate_codes') else 0
     db.session.commit()
 
-    flash("Zmieniono konfigurację.", "info")
+    flash(gettext(u"Zmieniono konfigurację."), "info")
     return redirect(url_for('admin'))
 
 
@@ -390,7 +390,7 @@ def permsadd():
         start_hour = datetime.strptime(request.form["start_hour"], '%H:%M').time()
         end_hour = datetime.strptime(request.form["end_hour"], '%H:%M').time()
         if start_hour >= end_hour:
-            flash("Niewłaściwy przedział czasu!", "error")
+            flash(gettext(u'Niewłaściwy przedział czasu!'), "error")
             return redirect(url_for("admin"))
 
         # Dodaj uprawnienia
@@ -399,15 +399,15 @@ def permsadd():
         db.session.commit()
 
         # Odnotuj zdarzenie
-        log = logs(user_id=u.id, time_stamp=time.time(), message=" dodał uprawnienia " + str(ah.id))
+        log = logs(user_id=u.id, time_stamp=time.time(), message=gettext(u' dodał uprawnienia ') + str(ah.id))
         db.session.add(log)
         db.session.commit()
 
-        flash("Nadano uprawnienia.", "info")
+        flash(gettext(u'Nadano uprawnienia.'), "info")
         return redirect(url_for("admin"))
 
     except:
-        flash("Nie udało się nadać uprawnień!", "error")
+        flash(gettext(u'Nie udało się nadać uprawnień!'), "error")
         return redirect(url_for("admin"))
 
 
@@ -434,12 +434,12 @@ def permsdelete(id):
         db.session.add(log)
         db.session.commit()
 
-        flash("Odebrano uprawnienia.", "info")
+        flash(gettext(u'Odebrano uprawnienia.'), "info")
         return redirect(url_for("admin"))
 
     except Exception as e:
         print(repr(e))
-        flash("Nie udało się odebrać uprawnień!", "error")
+        flash(gettext(u'Nie udało się odebrać uprawnień!'), "error")
         return redirect(url_for("admin"))
 
 
@@ -469,16 +469,16 @@ def useradd():
         assert(user != None)
 
         # Odnotuj zdarzenie
-        log = logs(user_id=u.id, time_stamp=time.time(), message=" dodał użytkownika " + display_name)
+        log = logs(user_id=u.id, time_stamp=time.time(), message=gettext(u' dodał użytkownika ') + display_name)
         db.session.add(log)
         db.session.commit()
 
-        flash("Dodano pracownika.", "info")
+        flash(gettext(u'Dodano pracownika.'), "info")
         return redirect(url_for("admin"))
 
     except Exception as e:
         print(e)
-        flash("Nie udało się dodać pracownika!", "error")
+        flash(gettext(u'Nie udało się dodać pracownika!'), "error")
         return redirect(url_for("admin"))
 
 
@@ -500,16 +500,16 @@ def userdelete(idtifier):
         db.session.commit()
 
         # Odnotuj zdarzenie
-        log = logs(user_id=u.id, time_stamp=time.time(), message=" usunął użytkownika " + str(idtifier))
+        log = logs(user_id=u.id, time_stamp=time.time(), message=gettext(u' usunął użytkownika ') + str(idtifier))
         db.session.add(log)
         db.session.commit()
 
-        flash("Usunięto pracownika.", "info")
+        flash(gettext(u'Usunięto pracownika.'), "info")
         return redirect(url_for("admin"))
 
     except Exception as e:
         print(e)
-        flash("Nie udało się usunąć pracownika!", "error")
+        flash(gettext(u'Nie udało się usunąć pracownika!'), "error")
         return redirect(url_for("admin"))
 
 #endregion -------------------------------------------------------------------------------------------------------------

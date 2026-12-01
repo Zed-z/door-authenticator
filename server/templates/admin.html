@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ current-locale }}">
 <head>
     <meta charset="UTF-8">
     <title>Zarządzanie systemem drzwi</title>
@@ -15,7 +15,7 @@
 <div class="center">
 
 <div class="container">
-    <h1>Witaj, <span class="username">{{ admin.display_name }}</span>!</h1>
+    <h1> {{_('Witaj, ')}} <span class="username">{{ admin.display_name }}</span>!</h1>
     <form action="/logout">
         <input type="submit" value="Wyloguj się"/>
     </form>
@@ -24,20 +24,20 @@
 {% if code is not none or bind_code is not none %}
 <div class="container">
     {% if code is not none %}
-    <h1>Kod jednorazowy: <em>{{ code }}</em></h1>
+    <h1>{{_('Kod jednorazowy: ')}}<em>{{ code }}</em></h1>
     {% endif %}
     {% if bind_code is not none %}
-        <h1>Kod rejestracji karty: <em>{{ bind_code }}</em></h1>
+        <h1>{{_('Kod rejestracji karty: ')}}<em>{{ bind_code }}</em></h1>
     {% endif %}
 </div>
 {% endif %}
 
 <div class="container">
-    <h2>Aktualnie w pomieszczeniu:</h2>
+    <h2>{{_('Aktualnie w pomieszczeniu:')}}</h2>
     <table>
         <tr>
-            <th>Użytkownik</th>
-            <th>Pobyt od</th>
+            <th>{{_('Użytkownik')}}</th>
+            <th>{{_('Pobyt od')}}</th>
         </tr>
         {% if presences %}
             {% for presence in presences %}
@@ -53,16 +53,16 @@
 </div>
 
 <div class="container">
-    <h2>Konfiguracja:</h2>
+    <h2>{{_('Konfiguracja:')}}</h2>
     <form action="/config" method="POST">
-        Limit osób: <input type="number" name="user_limit" value="{{ config.user_limit }}" min="1">
+        {{_('Limit osób: ')}}<input type="number" name="user_limit" value="{{ config.user_limit }}" min="1">
         <br>
         <label>
             <input type="checkbox" name="generate_codes" {% if config.generate_codes == 1 %}checked{% endif %}>
-            Generuj kody jednorazowe
+            {{_('Generuj kody jednorazowe')}}
         </label>
         <br>
-        Czas kodów jednorazowych: <input type="number" name="code_lifetime" value="{{ config.code_lifetime }}" min="1"> s
+        {{_('Czas kodów jednorazowych: ')}}<input type="number" name="code_lifetime" value="{{ config.code_lifetime }}" min="1"> s
         <br>
         <label>
             <input type="checkbox" name="enforce_access_hours" {% if config.enforce_access_hours == 1 %}checked{% endif %}>
@@ -74,7 +74,7 @@
             Wymagaj hasła
         </label>
         <br>
-        <input type="submit" value="Wprowadź zmiany"/>
+        <input type="submit" value={{_('Wprowadź zmiany')}}/>
     </form>
 </div>
 
@@ -103,7 +103,7 @@
                         <input type="submit" value="Usuń"/>
                     </form>
                     {% else %}
-                    <input type="button" value="Usuń" title="Nie można usunąć innych administratorów!" disabled/>
+                    <input type="button" value={{_('Usuń')}} title={{_('Nie można usunąć innych administratorów!')}} disabled/>
                     {% endif %}
                 </td>
             </tr>
@@ -116,29 +116,29 @@
     <h3>Zarejestruj użytkownika:</h3>
     <form action="/useradd" method ="POST">
 
-        <input type= "text" name="name" placeholder="Nazwa Użytkownika" required>
+        <input type= "text" name="name" placeholder={{_('Nazwa Użytkownika')}} required>
         <br>
-        <input type= "text" name="display_name" placeholder="Imię i Nazwisko" required>
+        <input type= "text" name="display_name" placeholder={{_('Imię i Nazwisko')}} required>
         <br>
-        <input type= "password" name="passwd" placeholder="Hasło" required>
+        <input type= "password" name="passwd" placeholder={{_('Hasło')}} required>
         <br>
         <label>
             <input type="checkbox" name="is_admin", value="true">
-            Uprawnienia administratora
+            {{_('Uprawnienia administratora')}}
         </label>
         <br>
-        <input type="submit" value="Zajerestruj">
+        <input type="submit" value={{_('Zajerestruj')}}>
 
     </form>
 </div>
 
 <div class="container">
-    <h2>Prawa dostępu:</h2>
+    <h2>{{_('Prawa dostępu:')}}</h2>
     <table>
         <tr>
-            <th>Użytkownik</th>
-            <th>Dzień tygodnia</th>
-            <th>Godziny</th>
+            <th>{{_('Użytkownik')}}</th>
+            <th>{{_('Dzień tygodnia')}}</th>
+            <th>{{_('Godziny')}}</th>
             <th></th>
         </tr>
         {% if access_hours %}
@@ -170,17 +170,17 @@
         <br>
         Dzień tygodnia:
         <select name="week_day">
-            <option value="" selected disabled hidden>Wybierz...</option>
-            <option value="1">Poniedziałek</option>
-            <option value="2">Wtorek</option>
-            <option value="3">Środa</option>
-            <option value="4">Czwartek</option>
-            <option value="5">Piątek</option>
-            <option value="6">Sobota</option>
-            <option value="7">Niedziela</option>
+            <option value="" selected disabled hidden>{{_('Wybierz...')}}</option>
+            <option value="1">{{_('Poniedziałek')}}</option>
+            <option value="2">{{_('Wtorek')}}</option>
+            <option value="3">{{_('Środa')}}</option>
+            <option value="4">{{_('Czwartek')}}</option>
+            <option value="5">{{_('Piątek')}}</option>
+            <option value="6">{{_('Sobota')}}</option>
+            <option value="7">{{_('Niedziela')}}</option>
         </select>
         <br>
-        Godziny dostępu:
+        {{_('Godziny dostępu:')}}
         <input type="time", name="start_hour" required> - <input type="time", name="end_hour" required>
         <br>
         <input type="submit" value="Dodaj"/>
@@ -188,7 +188,7 @@
 </div>
 
 <div class="container">
-    <h2>Log aktywności:</h2>
+    <h2>{{_('Log aktywności:')}}</h2>
     <table>
         <tr>
             <th>Log</th>
@@ -202,7 +202,7 @@
             </tr>
             {% endfor %}
         {% else %}
-            <tr><td>(brak)</td></tr>
+            <tr><td>{{_('(brak)')}}</td></tr>
         {% endif %}
     </table>
 </div>
