@@ -25,6 +25,7 @@ def get_locale():
 app = Flask(__name__)
 babel = Babel(app, locale_selector=get_locale)
 babel.init_app(app, locale_selector=get_locale)
+password_hasher = PasswordHasher()
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
 app.config['BABEL_DEFAULT_LOCALE'] = 'en'
 app.config['LANGUAGES'] = ['en', 'pl']
@@ -65,7 +66,7 @@ class users(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(50), nullable=False)
     password_hash = db.Column(db.String(100), nullable=False)
-    password_salt = db.Column(db.String(50), nullable=False)
+    # password_salt = db.Column(db.String(50), nullable=False)
     display_name = db.Column(db.String(100),nullable=False)
     type = db.Column(db.String(1), nullable=False)
     card_id = db.Column(db.String(30), nullable=True)
@@ -75,10 +76,11 @@ class users(db.Model):
 
 # Funkcja do rejestracji użytkownika
 def user_register(name, password, display_name, type, card_id):
-    salt = bcrypt.gensalt()
-    passw = password_hash(password, salt)
+    # salt = bcrypt.gensalt()
+    
+    passw = password_hasher.hash(password)
 
-    user = users(name=name, password_hash=passw, password_salt=salt, display_name=display_name,  type=type, card_id=card_id)
+    user = users(name=name, password_hash=passw, display_name=display_name,  type=type, card_id=card_id)
     db.session.add(user)
     db.session.commit()
 
@@ -97,17 +99,17 @@ def user_login(name, password):
     if user == None:
         return None
 
-    print(password_hash(password, user.password_salt), user.password_hash)
-    if password_hash(password, user.password_salt) != user.password_hash:
+    print(password_hasher.hash(password), user.password_hash)
+    if password_hasher.hash(password) != user.password_hash:
         return None
 
     return (user)
 
-# Funkcja wyliczająca hash hasła
-def password_hash(password, salt):
-    p = password.encode("utf-8")
-    bcrypt.hashpw(p, salt)
-    return p.decode("utf-8")
+# # Funkcja wyliczająca hash hasła
+# def password_hash(password, salt):
+#     p = password.encode("utf-8")
+#     bcrypt.hashpw(p, salt)
+#     return p.decode("utf-8")
 
 # Jednorazowe kody
 class access_codes(db.Model):
