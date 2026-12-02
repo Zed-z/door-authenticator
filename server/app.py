@@ -66,7 +66,6 @@ class users(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(50), nullable=False)
     password_hash = db.Column(db.String(100), nullable=False)
-    # password_salt = db.Column(db.String(50), nullable=False)
     display_name = db.Column(db.String(100),nullable=False)
     type = db.Column(db.String(1), nullable=False)
     card_id = db.Column(db.String(30), nullable=True)
@@ -76,7 +75,6 @@ class users(db.Model):
 
 # Funkcja do rejestracji użytkownika
 def user_register(name, password, display_name, type, card_id):
-    # salt = bcrypt.gensalt()
     
     passw = password_hasher.hash(password)
 
@@ -100,16 +98,11 @@ def user_login(name, password):
         return None
 
     print(password_hasher.hash(password), user.password_hash)
-    if password_hasher.hash(password) != user.password_hash:
+    if not password_hasher.verify(user.password_hash,password):
+        
         return None
 
     return (user)
-
-# # Funkcja wyliczająca hash hasła
-# def password_hash(password, salt):
-#     p = password.encode("utf-8")
-#     bcrypt.hashpw(p, salt)
-#     return p.decode("utf-8")
 
 # Jednorazowe kody
 class access_codes(db.Model):
