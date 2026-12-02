@@ -7,6 +7,8 @@ from flask_babel import gettext,Babel, get_locale
 import random
 import time
 import bcrypt
+from argon2 import PasswordHasher
+from argon2.exceptions import HashingError
 
 from datetime import datetime
 #endregion
