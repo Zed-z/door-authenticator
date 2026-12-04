@@ -1,4 +1,4 @@
-#region Moduły
+#region Modules
 from flask import Flask,render_template,request,redirect,url_for,make_response,flash,get_flashed_messages,session
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase
@@ -21,7 +21,7 @@ def get_locale():
 
 
 
-# Utworzenie obiektu flask
+# Creating Flask Object
 app = Flask(__name__)
 babel = Babel(app, locale_selector=get_locale)
 babel.init_app(app, locale_selector=get_locale)
@@ -32,10 +32,10 @@ app.config['LANGUAGES'] = ['en', 'pl']
 app.secret_key = '!@#$%^&*()!@#$%^&*()!@#$%^&*()'
 
 
-# Komunikaty z błędami
+# Error messages
 errors = {
     "post_only":                (gettext(u'Ten adres przyjmuje tylko POST!'),     400),
-    "admin_only":               (gettext(u'Dostęp tylko dla administratorów!'),   499),
+    "admin_only":               (gettext(u'Admin access only!'),   499),
     "unknown_error":            (gettext(u'Nieznany błąd!'),                      400),
     "invalid_card":             (gettext(u'Niepoprawna karta!'),                  420),
     "invalid_code":             (gettext(u'Niepoprawny kod!'),                    424),
@@ -48,20 +48,20 @@ errors = {
 }
 
 
-#region Definicja bazy danych ------------------------------------------------------------------------------------------
+#region Database Definition ------------------------------------------------------------------------------------------
 
 db = SQLAlchemy(app)
 
-# Konfiguracja serwera
+# Server Configuration
 class config(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    user_limit = db.Column(db.Integer) # Limit użytkowników w pomieszczeniu
-    enforce_access_hours = db.Column(db.Integer) # Czy pilnować godzin wstępu
-    require_password = db.Column(db.Integer) # Czy wymagać haseł do logowania
-    generate_codes = db.Column(db.Integer) # Czy generować kody jednorazowe do logowania
-    code_lifetime = db.Column(db.Integer) # Czas wygasania kodów jednorazowych
+    user_limit = db.Column(db.Integer) # Limit number of users in the same room
+    enforce_access_hours = db.Column(db.Integer) # Enforce access hours
+    require_password = db.Column(db.Integer) # Enforce password requirment
+    generate_codes = db.Column(db.Integer) # Allow for one time use code generation
+    code_lifetime = db.Column(db.Integer) # Lifetime of one time use codes
 
-# Użytkownicy
+# Users
 class users(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(50), nullable=False)
@@ -73,7 +73,7 @@ class users(db.Model):
     def _repr_(self):
         return '<User %r>' % self.id % "  " % self.name
 
-# Funkcja do rejestracji użytkownika
+# User register function
 def user_register(name, password, display_name, type, card_id):
     
     passw = password_hasher.hash(password)
@@ -85,8 +85,8 @@ def user_register(name, password, display_name, type, card_id):
     print(gettext(f"Registered user %(name)s", name=name))
     return user
 
-# Funkcja do logowania użytkownika
-# Zwraca rekord użytkownika albo None
+# Log user functon
+# Returns user or None
 def user_login(name, password):
     user = users.query.filter(users.name == name).first()
 
@@ -104,7 +104,7 @@ def user_login(name, password):
 
     return (user)
 
-# Jednorazowe kody
+# One time use codes
 class access_codes(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"))
@@ -118,36 +118,36 @@ class access_codes(db.Model):
     def __str__(self):
         return '<Code %r>' % self.code
 
-# Funkcja generująca kody jednorazowe
+# Generate one time codes
 def generate_access_code(user, bind_user):
 
-    # Usuń przestarzałe kody
+    # Delete expired
     access_codes.query.filter(access_codes.expires < time.time()).delete()
     db.session.commit()
 
-    # Generacja losowego kodu (Z gwarancją unikalności)
+    # Generate random (guarantees uniqueness)
     while True:
         code = "".join([str(random.randint(0, 9)) for _ in range(6)])
         duplicates = access_codes.query.filter(access_codes.code == code).all()
         if len(duplicates) == 0:
             break
 
-    # Odszukaj konfigurację
+    # Find configuration
     conf = config.query.first()
 
-    # Ustawienie czasu wygaśnięcia kodu
+    # Set expiration time
     expires = time.time() + conf.code_lifetime
 
-    # Ustawienie trybu przypisania kodu
+    # Set binding mode
     bind_user_bool = "Y" if bind_user else "N"
 
-    # Dodanie kodu do bazy danych
+    # Add code to database
     db.session.add(access_codes(user_id = user.id, code = code, bind_user = bind_user_bool, expires = expires))
     db.session.commit()
 
     return code
 
-# Logi administracyjne
+# Admin logs
 class logs(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"))
@@ -166,7 +166,7 @@ class logs(db.Model):
 
         return f"[{str(datetime.utcfromtimestamp(self.time_stamp))}] {user.display_name} {self.message}"
 
-# Dopuszczalne godziny wstępu
+# Access hours
 class access_hours(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
@@ -193,7 +193,7 @@ class access_hours(db.Model):
     def end_hour_formatted(self):
         return self.end_hour.strftime("%H:%M")
 
-# Funkcja sprawdzająca, czy w danym momencie użytkownik ma prawo dostępu
+# Check if user can access
 def check_access_hours(user, now):
     hours = access_hours.query.filter(access_hours.user_id == user.id)\
         .filter(access_hours.week_day == now.weekday() + 1)\
@@ -202,7 +202,7 @@ def check_access_hours(user, now):
         .count()
     return hours > 0
 
-# Obecność w pomieszczeniu
+# Check for presence in the room
 class user_presence(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
@@ -222,14 +222,14 @@ class user_presence(db.Model):
 #endregion -------------------------------------------------------------------------------------------------------------
 
 
-#region Strony ---------------------------------------------------------------------------------------------------------
+#region Pages ---------------------------------------------------------------------------------------------------------
 
-# Strona główna / strona logowania
+# Home/Login Page
 @app.route('/', methods=['GET','POST'])
 def root():
     if request.method == 'POST':
 
-        # Odczytaj formularz
+        # Read Form
         login = request.form['login']
         password = request.form['password']
 
@@ -237,10 +237,10 @@ def root():
             user = user_login(login, password)
             assert(user != None)
 
-            # Odnotuj zdarzenie
+            # Log the event
             log = logs(user_id=user.id,time_stamp=time.time(), message=gettext(u' zalogował się'))
 
-            # Przekieruj na stronę administratora
+            # Redirect to Admin
             if user.type == "A":
                 resp = make_response(redirect(url_for("admin")))
                 resp.set_cookie('login', login)
@@ -248,7 +248,7 @@ def root():
                 db.session.commit()
                 return resp
 
-            # Przekieruj na stronę użytkownika
+            # Redirect to User
             elif user.type == "N":
                 resp = make_response(redirect(url_for("user")))
                 resp.set_cookie('login', login)
@@ -261,25 +261,25 @@ def root():
             flash(gettext(u'Niepowodzenie logowania!'), "error")
             return redirect(url_for("root"))
 
-    # Wyszukaj konfigurację
+    # Find Config
     conf = config.query.first()
 
     alerts = get_flashed_messages(with_categories=True)
     return render_template('index.html', alerts=alerts, config=conf)
 
 
-# Strona administratora
+# Admin Page
 @app.route('/admin', methods=['GET','POST'])
 def admin():
     try:
-        # Znajdź rekord użytkownika
+        # Find user record
         u = users.query.filter(users.name == request.cookies.get('login')).filter(users.type == "A").first()
         assert(u != None)
 
-        # Znajdź konfigurację
+        # Find Config
         conf = config.query.first()
 
-        # Wygeneruj kody jednorazowe
+        # Generate one time use codes
         code = generate_access_code(u, u.card_id == None) if conf.generate_codes else None
         bind_code = generate_access_code(u, True) if u.card_id == None else None
 
@@ -287,7 +287,7 @@ def admin():
         print(repr(e))
         return errors["admin_only"]
 
-    # Wyszukaj potrzebne administratorowi dane
+    # Find data for admin 
     us = users.query.order_by(users.name).all()
     presences = user_presence.query.all()
     alerts = get_flashed_messages(with_categories=True)
@@ -305,19 +305,19 @@ def admin():
     )
 
 
-# Strona użytkownika
+# User Page
 @app.route('/user', methods=['GET','POST'])
 def user():
     try:
-        # Znajdź rekord użytkownika
+        # Find user record
         print(request.cookies.get('login'))
         user = users.query.filter(users.name == request.cookies.get('login')).first()
         assert(user != None)
 
-        # Znajdź konfigurację
+        # Find config
         conf = config.query.first()
 
-        # Wygeneruj kody jednorazowe
+        # Generate one time use codes
         code = generate_access_code(user, False) if conf.generate_codes else None
         bind_code = generate_access_code(user, True) if user.card_id == None else None
 
@@ -325,7 +325,7 @@ def user():
         print(repr(e))
         return errors["unknown_error"]
 
-    # Wyszukaj potrzebne użytkownikowi dane
+    # Find user data
     user_logs = logs.query.filter(logs.user_id == user.id).order_by(desc(logs.time_stamp)).all()
     hours = access_hours.query.filter(access_hours.user_id == user.id).all()
     alerts = get_flashed_messages(with_categories=True)
@@ -341,7 +341,7 @@ def user():
     )
 
 
-# Wylogowanie się
+# Log out
 @app.route("/logout", methods=['POST','GET'])
 def logout():
     resp = redirect(url_for("root"))
@@ -351,15 +351,15 @@ def logout():
 #endregion -------------------------------------------------------------------------------------------------------------
 
 
-#region Czynności administracyjne --------------------------------------------------------------------------------------
+#region Admin capabilites --------------------------------------------------------------------------------------
 
-# Zmiana konfiguracji
+# Change config
 @app.route('/config',methods=['GET','POST'])
 def configure():
     if request.method != "POST":
         return errors["post_only"]
 
-    # Dostęp tylko dla administratorów
+    # Admin access only
     try:
         print(request.cookies.get('login'))
         u = users.query.filter(users.name == request.cookies.get('login')).filter(users.type == "A").first()
@@ -367,7 +367,7 @@ def configure():
     except:
         return errors["admin_only"]
 
-    # Znajdź i zmodyfikuj rekord z konfiguracją
+    # Change config
     configuration = config.query.first()
     configuration.require_password =  1 if request.form.get('require_password') else 0
     configuration.enforce_access_hours = 1 if request.form.get('enforce_access_hours') else 0
@@ -380,11 +380,11 @@ def configure():
     return redirect(url_for('admin'))
 
 
-# Nadanie uprawnień użytkownikowi
+# Set user's permissions
 @app.route('/permsadd', methods=['POST'])
 def permsadd():
 
-    # Dostęp tylko dla administratorów
+    # Admin access only
     try:
         print(request.cookies.get('login'))
         u = users.query.filter(users.name == request.cookies.get('login')).filter(users.type == "A").first()
@@ -393,7 +393,7 @@ def permsadd():
         return errors["admin_only"]
 
     try:
-        # Odczytaj formularz
+        # Read form
         user_id = request.form["user_id"]
         week_day = request.form["week_day"]
 
@@ -403,12 +403,12 @@ def permsadd():
             flash(gettext(u'Niewłaściwy przedział czasu!'), "error")
             return redirect(url_for("admin"))
 
-        # Dodaj uprawnienia
+        # Add permissions
         ah = access_hours(user_id=user_id, week_day=week_day, start_hour=start_hour, end_hour=end_hour)
         db.session.add(ah)
         db.session.commit()
 
-        # Odnotuj zdarzenie
+        # Log event
         log = logs(user_id=u.id, time_stamp=time.time(), message=gettext(u' dodał uprawnienia ') + str(ah.id))
         db.session.add(log)
         db.session.commit()
@@ -421,11 +421,11 @@ def permsadd():
         return redirect(url_for("admin"))
 
 
-# Odebranie uprawnień pracownikowi
+# Remove user's permissions
 @app.route('/permsdelete/<int:id>', methods=['POST', 'GET'])
 def permsdelete(id):
 
-    # Dostęp tylko dla administratorów
+    # Admin access only
     try:
         print(request.cookies.get('login'))
         u = users.query.filter(users.name == request.cookies.get('login')).filter(users.type == "A").first()
@@ -435,11 +435,11 @@ def permsdelete(id):
         return errors["admin_only"]
 
     try:
-        # Odbierz uprawnienia
+        # Remove user's permissions
         access_hours.query.filter(access_hours.id == id).delete()
         db.session.commit()
 
-        # Odnotuj zdarzenie
+        # Log event
         log = logs(user_id=u.id, time_stamp=time.time(), message=" usunął uprawnienia " + str(id))
         db.session.add(log)
         db.session.commit()
@@ -453,13 +453,13 @@ def permsdelete(id):
         return redirect(url_for("admin"))
 
 
-# Dodanie użytkownika
+# Add user
 @app.route("/useradd",methods=['POST'])
 def useradd():
     if request.method != "POST":
         return errors["post_only"]
 
-    # Dostęp tylko dla administratorów
+    # Admin access only
     try:
         print(request.cookies.get('login'))
         u = users.query.filter(users.name == request.cookies.get('login')).filter(users.type == "A").first()
@@ -468,17 +468,17 @@ def useradd():
         return errors["admin_only"]
 
     try:
-        # Odczytaj formularz
+        # Read form
         username = request.form['name']
         display_name = request.form['display_name']
         password = request.form['passwd']
         user_type = "A" if request.form.get('is_admin') else "N"
 
-        # Dodaj użytkownika
+        # Add user
         user = user_register(username,password,display_name,user_type,None)
         assert(user != None)
 
-        # Odnotuj zdarzenie
+        # Log event
         log = logs(user_id=u.id, time_stamp=time.time(), message=gettext(u' dodał użytkownika ') + display_name)
         db.session.add(log)
         db.session.commit()
@@ -492,11 +492,11 @@ def useradd():
         return redirect(url_for("admin"))
 
 
-# Usunięcie użytkownika
+# Delete user
 @app.route("/userdelete/<int:idtifier>",methods=['POST','GET'])
 def userdelete(idtifier):
 
-    # Dostęp tylko dla administratorów
+    # Admin access only
     try:
         print(request.cookies.get('login'))
         u = users.query.filter(users.name == request.cookies.get('login')).filter(users.type == "A").first()
@@ -505,11 +505,11 @@ def userdelete(idtifier):
         return errors["admin_only"]
 
     try:
-        # Usuń użytkownika 
+        # Delete user
         users.query.filter(users.id == idtifier).delete()
         db.session.commit()
 
-        # Odnotuj zdarzenie
+        # Log event
         log = logs(user_id=u.id, time_stamp=time.time(), message=gettext(u' usunął użytkownika ') + str(idtifier))
         db.session.add(log)
         db.session.commit()
@@ -525,32 +525,32 @@ def userdelete(idtifier):
 #endregion -------------------------------------------------------------------------------------------------------------
 
 
-#region Obsługa terminala ----------------------------------------------------------------------------------------------
+#region Terminal ----------------------------------------------------------------------------------------------
 
-# Uwierzytelnianie za pomocą karty
+# Authorize with card
 @app.route("/card/<string:card_id>",methods=['POST','GET'])
 def handle_card(card_id):
 
-    # Typ użytego terminala - wyjściowy / wejściowy (domyślnie wejściowy)
+    # Type of used terminal - exit / entry (default to entry)
     type = request.args.get('type', "entry") # entry / exit
 
     try:
 
-        # Sprawdź, czy istnieje użytkownik z tą kartą
+        # Check if user with this card exists
         user = users.query.filter(users.card_id == card_id).first()
         now = datetime.now()
 
         if user is None:
             return errors["invalid_card"]
 
-        # Wejście
+        # Entry
         if type == 'entry':
 
-            # Wyczyść obecność w sali (w razie wcześniejszego odblokowania ale nie wejścia)
+            # clear user presence in the room (in case of unlocking but not entering)
             user_presence.query.filter(user_presence.user_id == user.id).delete()
             db.session.commit()
 
-            # Odnotuj próbę wejścia poza dopuszczalnymi godzinami, ale zawsze wpuść administratorów
+            # Log entry outside of access hours but allow for admin entry
             if config.query.first().enforce_access_hours:
                 if not check_access_hours(user, now):
                     if user.type == 'N':
@@ -563,16 +563,16 @@ def handle_card(card_id):
                         db.session.add(log)
                         db.session.commit()
 
-            # Nie wpuszczaj w przypadku osiągniętego limitu osób, ale zawsze wpuść administratorów
+            # Don't allow for entry in case of user presence limit reached but allow for admin entry
             if user_presence.query.filter(user_presence.user_id != user.id).count() >= config.query.first().user_limit:
                 if user.type == 'N':
                     return errors["user_limit_reached"]
 
-            # Dodaj wpis o obecności użytkownika
+            # Add user presence to database
             db.session.add(user_presence(user_id=user.id, time_stamp=time.time()))
             db.session.commit()
 
-        # Wyjście
+        # Exit
         elif type == 'exit':
 
             # Nie wypuszczaj w przypadku braku obecności w sali (podejrzana sytuacja), ale zawsze wypuść administratorów
@@ -591,59 +591,59 @@ def handle_card(card_id):
             user_presence.query.filter(user_presence.user_id == user.id).delete()
             db.session.commit()
 
-        # Wszystko OK, prześlij terminalowi dane do wyświetlenia
+        # All OK, send display data to terminal
         return user.display_name, 200
 
-    # Wystąpił nieznany błąd
+    # Unknown error
     except Exception as e:
         print(repr(e))
         return errors["unknown_error"]
 
 
-# Uwierzytelnianie za pomocą kodu jednorazowego
+# Authorization with one time use codes
 @app.route("/code/<string:code>",methods=['POST','GET'])
 def handle_code(code):
     type = request.args.get('type', "entry") # entry / exit
 
     try:
-        # Wyczyść przestarzałe kody
+        # Remove expired codes
         access_codes.query.filter(access_codes.expires < time.time()).delete()
         db.session.commit()
 
-        # Wyszukaj kod
+        # Find code
         code_q = access_codes.query.filter(access_codes.code == code)
         code = code_q.first()
 
-        # Error jeśli kod nie istnieje
+        # Error if code doesn't exist
         if code is None:
             return errors["invalid_code"]
 
-        # Wyszukaj dane na bazie kodu
+        # Find data based on code
         user = users.query.filter(users.id == code.user_id).first()
         bind_user = code.bind_user
         now = datetime.now()
 
-        # Usuń wykorzystany kod
+        # Delete used code
         code_q.delete()
         db.session.commit()
 
-        # Error jeśli taki użytkownik nie istnieje
+        # Error if user doesn't exist
         if user is None:
             return errors["user_doesnt_exist"]
 
-        # Wejście
+        # Entry
         if type == 'entry':
 
-            # Wyczyść obecność w sali (w razie wcześniejszego odblokowania ale nie wejścia)
+            # Clear user presence (in case of unlocking but not entry)
             user_presence.query.filter(user_presence.user_id == user.id).delete()
             db.session.commit()
 
-            # Nie wpuszczaj w przypadku osiągniętego limitu osób, ale zawsze wpuść administratorów
+            # Don't allow for entry if limit reached, but allow admins to enter
             if user_presence.query.filter(user_presence.user_id != user.id).count() >= config.query.first().user_limit:
                 if user.type == 'N':
                     return errors["user_limit_reached"]
 
-            # Odnotuj próbę wejścia poza dopuszczalnymi godzinami, ale zawsze wpuść administratorów
+            # Log the event of entry when not allowed, but allow admins to enter
             if config.query.first().enforce_access_hours:
                 if not check_access_hours(user, now):
                     if user.type == 'N':
@@ -656,38 +656,38 @@ def handle_code(code):
                         db.session.add(log)
                         db.session.commit()
 
-            # Dodaj wpis o obecności użytkownika
+            # Add user presence
             db.session.add(user_presence(user_id=user.id, time_stamp=time.time()))
             db.session.commit()
 
-        # Wyjście
+        # Exit
         elif type == 'exit':
 
-            # Nie wypuszczaj w przypadku braku obecności w sali (podejrzana sytuacja), ale zawsze wypuść administratorów
+            # Do not allow for exit if user isn't in the room (suspicious) but allow admin to exit
             if user_presence.query.filter(user_presence.user_id == user.id).count() == 0:
                 if user.type == 'N':
                     return errors["user_not_in_room"]
 
-            # Sprawdź czy użytkownik wyszedł poza dopuszczalnymi godzinami i ewentualnie odnotuj
+            # Check if user entered not in access hours
             if config.query.first().enforce_access_hours:
                 if not check_access_hours(user, now):
                     log = logs(user_id=user.id, time_stamp=time.time(), message=" wyszedł poza godzinami!")
                     db.session.add(log)
                     db.session.commit()
 
-            # Usuń wpis o obecności użytkownika
+            # Delete user presence 
             user_presence.query.filter(user_presence.user_id == user.id).delete()
             db.session.commit()
 
-        # Utwórz odpowiedź zwrotną
+        # Create response
         resp = make_response(user.display_name, 200)
 
-        # Rozpocznij procedurę przypisywania karty
-        # Prześlij informację do terminala za pomocą ciassteczka
+        # Start the assigning procedure
+        # Send information through cookie
         if bind_user == "Y":
             resp.set_cookie("bind_user", str(user.id), max_age=30)
 
-        # Odnotuj zdarzenie
+        # Log event
         log = logs(user_id=user.id, time_stamp=time.time(), message=" użył kodu " + str(code))
         db.session.add(log)
         db.session.commit()
@@ -699,22 +699,22 @@ def handle_code(code):
         return errors["unknown_error"]
 
 
-# Przypisanie karty do danego użytkownika
+# Assign user to card
 @app.route("/card_bind/<string:card_id>",methods=['POST','GET'])
 def handle_card_bind(card_id):
     try:
-        # Ciasteczko z ID użytkownika do przypisania
+        # user's cookie id for assigning
         bind_user = request.cookies.get('bind_user')
 
-        # Error jeśli nie podano użytkownika
+        # Error if user not given
         if bind_user == None:
             return errors["noone_to_bind"]
 
-        # Error jeśli karta jest już w użyciu
+        # Error if card is in use
         if users.query.filter(users.card_id == card_id).first() != None:
             return errors["card_already_in_use"]
 
-        # Znajdź użytkownika do przypisania
+        # Find user to assign
         bind_user_id = int(bind_user)
         print("Binding user", bind_user_id, "to card", card_id)
 
@@ -723,11 +723,11 @@ def handle_card_bind(card_id):
         if user is None:
             return errors["user_doesnt_exist"]
 
-        # Przypisz kartę
+        # Assing card
         user_q.update({ "card_id": card_id })
         db.session.commit()
 
-        # Utwórz odpowiedź
+        # Create response
         resp = make_response(user.display_name, 200)
         log = logs(user_id=user.id, time_stamp=time.time(), message=" przypisał kartę " + str(card_id))
         db.session.add(log)
@@ -744,28 +744,28 @@ def handle_card_bind(card_id):
 #endregion -------------------------------------------------------------------------------------------------------------
 
 
-# Jednorazowe przygotowanie bazy danych
+# One time database set up
 @app.route('/createdb')
 def create_db():
-    # Zapewnienie jednorazowego uruchomienia
+    # Ensuring one time execution
     if config.query.count() > 0:
         return redirect(url_for("root"))
 
     db.create_all()
 
-    # Przykładowi użytkownicy
+    # Example users
     user_register(name="admin", password="123", display_name="Adam Miński", type="A", card_id="713165701200")
     user_register(name="user1", password="123", display_name="Jan Kod",     type="N", card_id="84928037837")
     user_register(name="user2", password="123", display_name="Anna Karta",  type="N", card_id="728048272166")
 
-    # Przykładowe uprawnienia
+    # Example access hours
     for i in range(1, 5+1):
         db.session.add(access_hours(user_id=2, week_day=i, start_hour=datetime.strptime("9:00", '%H:%M').time(), end_hour=datetime.strptime("17:00", '%H:%M').time()))
 
     for i in range(2, 5+1):
         db.session.add(access_hours(user_id=3, week_day=i, start_hour=datetime.strptime("8:30", '%H:%M').time(), end_hour=datetime.strptime("12:00", '%H:%M').time()))
 
-    # Początkowa konfiguracja
+    # Start configuration
     db.session.add(config(user_limit=2, enforce_access_hours=1, require_password=1, code_lifetime=120, generate_codes=1))
 
     db.session.commit()
@@ -773,7 +773,7 @@ def create_db():
 
 
 
-# Inicjalizacja serwera
+# Server initialization
 if __name__ == '__main__':
     print("Setting up...")
 
@@ -781,11 +781,8 @@ if __name__ == '__main__':
         db.create_all()
         db.session.commit()
 
-        # Wyczyszczenie obecności w pomieszczeniu
+        # Clear user presence
         user_presence.query.delete()
         db.session.commit()
 
     app.run(host='0.0.0.0')
-
-#region tłumaczenia ------------------------------------------------------------------------------------------
-
