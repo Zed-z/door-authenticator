@@ -1,4 +1,4 @@
-#region Moduły
+#region Modules
 import RPi.GPIO as GPIO
 import time
 import threading
@@ -15,12 +15,12 @@ GPIO.setmode(GPIO.BCM)
 class Config():
 	def __init__(self, lang):
 
-		# Podstawowa konfiguracja
+		# Basic configuration
 		self.server_ip = "http://localhost:5000"
 		self.inactivity_timeout = 5
 		self.buzzer_mute = False
 
-		# Komunikaty w języku polskim, możliwość innych języków
+		# Messages in polish language, possibility of changing the language
 		self.lang_pl = {
 			"welcome_1":				"--System Drzwi--",
 			"welcome_2":				" KARTA  //  KOD ",
@@ -108,7 +108,7 @@ class Config():
 			"bind_no_user_2":			"No such user!",
 		}
 
-		# Ustawienie aktywnego języka
+		# Setting user language
 		if lang == "pl":
 			self.lang = self.lang_pl
 		if lang == "en":
@@ -118,38 +118,38 @@ class Config():
 
 #endregion ---------------------------------------------------------------------
 
-#region Współdzielone zmienne --------------------------------------------------
+#region Shared variables --------------------------------------------------
 
-# Zamki dla magirstrali
+# Bus locks
 i2c_lock = threading.Lock()
 spi_lock = threading.Lock()
 
-# Kolejki do wymiany komunikatów między wątkami
+# Message queues for threads
 LCD_queue_entry = queue.Queue()
 LCD_queue_exit = queue.Queue()
 door_queue = queue.Queue()
 
-# Obiekt konfiguracji
+# Configuration object
 config = Config("en")
 
-# Dane sesji
-session = requests.Session() # Obiekt sesji, m.in. na ciasteczka
+# Session data
+session = requests.Session() # Session object, cookies etc.
 state = {
-	"bind_user": None # ID użytkownika do przypisywania karty
+	"bind_user": None # User's Id for card assignment
 }
 
 #endregion ---------------------------------------------------------------------
 
-#region Uwierzytelnianie kartą -------------------------------------------------
+#region Card authorization -------------------------------------------------
 
 from mfrc522 import *
 
-# Wątek odczytujący kartę
+# Card reading thread
 def card_thread(bus_id, device_id, reset_pin, lcd_queue, callback):
 
-	# Utworzenie obiektu czytnika
-	# Uwaga: obchodzimy domyślną funkcję __init__, gdyż jest ona zbyt uproszczona
-	# i nie umożliwia korzystanie z wielu czytników jednocześnie
+	# Creating card reader object
+	# Warning: we are avoiding default function __init__, because it's too basic
+	# and disallows the use of multiple card readers 
 	spi_lock.acquire()
 	reader = SimpleMFRC522.__new__(SimpleMFRC522)
 	reader.READER = MFRC522(bus=bus_id, device=device_id, pin_rst=reset_pin)
@@ -157,123 +157,123 @@ def card_thread(bus_id, device_id, reset_pin, lcd_queue, callback):
 
 	id_prev = None
 
-	# Główna pętla programu
+	# Main loop
 	while True:
 		spi_lock.acquire()
 		id = reader.read_id_no_block()
 
 		if id != id_prev:
 			if id is not None:
-				# Odczytano kod, wywołaj funkcję z argumentami
+				# Code read, call function with arguments
 				callback(id, lcd_queue)
 			id_prev = id
 
 		spi_lock.release()
 		time.sleep(0.5)
 
-# Funkcja wysyłająca zapytanie do serwera w celu odblokowania drzwi
+# Function sending query to unlock the door
 def card_unlock(id, lcd_queue, type):
 
-	# Wyświetl wiadomość o ładowaniu
+	# Show loading message
 	lcd_queue.put((config.lang["card_loading"], ""))
 
-	# Wyślij zapytanie
+	# Send query
 	response = session.get(f'{config.server_ip}/card/{id}?type={type}')
 	print("Response:", response.status_code, response.text)
 
-	# Zinterpretuj zwrócony kod
-	if response.status_code == 200: # Sukces
+	# Interpret response
+	if response.status_code == 200: # Success
 		lcd_queue.put((config.lang["auth_ok_1"].format(name=unidecode(response.text)), config.lang["auth_ok_2"].format(name=unidecode(response.text))))
 		door_queue.put(None)
 	else:
-		if response.status_code == 423: # Poza dozwolonymi godzinami
+		if response.status_code == 423: # Outside of access hours
 			lcd_queue.put((config.lang["outside_hours_1"], config.lang["outside_hours_2"]))
-		elif response.status_code == 421: # Za dużo osób w pomieszczeniu
+		elif response.status_code == 421: # Too many users in a room
 			lcd_queue.put((config.lang["user_limit_1"], config.lang["user_limit_2"]))
-		elif response.status_code == 422: # Próbuje wyjść, ale wcześniej nie wszedł
+		elif response.status_code == 422: # Tries to leave without entering
 			lcd_queue.put((config.lang["not_in_room_1"], config.lang["not_in_room_2"]))
-		elif response.status_code == 420: # Niewłaściwa karta
+		elif response.status_code == 420: # Incorrect card
 			lcd_queue.put((config.lang["card_wrong_1"], config.lang["card_wrong_2"]))
-		else: # Nieznany błąd
+		else: # Unknown error
 			lcd_queue.put((config.lang["unknown_error_1"], config.lang["unknown_error_2"]))
 
-# Funkcja wysyłająca zapytanie do serwera w celu przypisania karty do użytkownika
+# Function querying for card assignment
 def card_bind(id, lcd_queue):
 
-	# Wyświetl wiadomość o ładowaniu
+	# Show loading message
 	lcd_queue.put((config.lang["card_loading"], ""))
 
-	# Wyślij zapytanie
+	# Send query
 	response = session.get(f'{config.server_ip}/card_bind/{id}')
 	print("Response:", response.status_code, response.text)
 
-	# Zinterpretuj zwrócony kod
-	if response.status_code == 200: # Sukces
+	# Interpret response
+	if response.status_code == 200: # Success
 		lcd_queue.put((config.lang["auth_ok_1"].format(name=unidecode(response.text)), config.lang["auth_ok_2"].format(name=unidecode(response.text))))
-	elif response.status_code == 431: # Karta jest używana przez kogoś innego
+	elif response.status_code == 431: # Already in use by different user
 		lcd_queue.put((config.lang["bind_fail_inuse_1"], config.lang["bind_fail_inuse_2"]))
-	elif response.status_code == 432: # Nie przesłano użytkownika
+	elif response.status_code == 432: # No user sent
 		lcd_queue.put((config.lang["bind_no_user_1"], config.lang["bind_no_user_2"]))
-	elif response.status_code == 433: # Nie ma takiego użytkownika
+	elif response.status_code == 433: # No such user
 		lcd_queue.put((config.lang["bind_no_user_1"], config.lang["bind_no_user_2"]))
-	else: # Nieznany błąd
+	else: # Unknown error
 		lcd_queue.put((config.lang["bind_fail_generic_1"], config.lang["bind_fail_generic_2"]))
 
-# Funkcja wywoływana przez wątek czytający karty na wejściu
+# Function called by card reading thread during entry
 def card_entry(id, lcd_queue):
 	print("Entry card:", id)
 
-	# Spróbuj przypisać kartę (jeśli jest w trybie przypisywania)
-	# lub odblokować drzwi
+	# Try to bind card (if in bind mode)
+	# or unlocking door
 	if state["bind_user"] != None:
 		card_bind(id, lcd_queue)
 		state["bind_user"] = None
 	else:
 		card_unlock(id, lcd_queue, "entry")
 
-# Funkcja wywoływana przez wątek czytający karty na wyjściu
+# Function called by card reading thread during exit
 def card_exit(id, lcd_queue):
 	print("Exit card:", id)
 
-	# Spróbuj odblokować drzwi
+	# Try to unlock door
 	card_unlock(id, lcd_queue, "exit")
 
 #endregion ---------------------------------------------------------------------
 
-#region Zarządzanie wyświetlaczami LCD i OLED ----------------------------------
+#region Managing displays ----------------------------------
 
 from LCD import LCD # https://github.com/sterlingbeason/LCD-1602-I2C/blob/master/LCD.py
 
-# Wątek wyświetlający komunikaty na wyświetlaczu LCD
+# Thread displaying message
 def LCD_thread(i2c_addr, queue):
 
-	# Utworzenie obiektu LCD
+	# Creating LCD object
 	i2c_lock.acquire()
 	lcd = LCD(2, i2c_addr, True)
 	i2c_lock.release()
 
-	# Wstępna wiadomość
+	# Initial message
 	queue.put((config.lang["welcome_1"], config.lang["welcome_2"]))
 
 	while True:
 		try:
-			# Czekaj na komunikaty z wiadomościami
+			# Wait for messages queue
 			(top, bottom) = queue.get(block=True, timeout=config.inactivity_timeout)
 
-			# Zaktualizuj górny wiersz
+			# Update top row
 			if top != None:
 				i2c_lock.acquire()
 				lcd.message(top.ljust(16, " "), 1)
 				i2c_lock.release()
 
-			# Zaktualizuj dolny wiersz
+			# Update bottom row
 			if bottom != None:
 				i2c_lock.acquire()
 				lcd.message(bottom.ljust(16, " "), 2)
 				i2c_lock.release()
 
 		except Empty:
-			# Przy nieaktywności, wróć na ekran powitalny
+			# During inactivity period, return to initial message
 			i2c_lock.acquire()
 			lcd.message(config.lang["welcome_1"].ljust(16, " "), 1)
 			lcd.message(config.lang["welcome_2"].ljust(16, " "), 2)
@@ -284,7 +284,7 @@ import busio
 from PIL import Image, ImageDraw, ImageFont
 import adafruit_ssd1306
 
-# Funkcja pomocnicza do wyświetlania tekstu na wyświetlaczu OLED
+# Function for displaying messages on OLED
 def OLED_display_text(oled, oled_top, oled_bottom):
 	image = Image.new("1", (oled.width, oled.height))
 	draw = ImageDraw.Draw(image)
@@ -297,10 +297,10 @@ def OLED_display_text(oled, oled_top, oled_bottom):
 	oled.image(image)
 	oled.show()
 
-# Wątek wyświetlający komunikaty na wyświetlaczu OLED
+# Thread for message display on OLED
 def OLED_thread(i2c_addr, queue):
 
-	# Utworzenie obiektu OLED
+	# Creating OLED object 
 	i2c_lock.acquire()
 
 	i2c = busio.I2C(board.SCL, board.SDA)
@@ -313,56 +313,56 @@ def OLED_thread(i2c_addr, queue):
 
 	i2c_lock.release()
 
-	# Wstępna wiadomość
+	# Initial message
 	queue.put((config.lang["welcome_1"], config.lang["welcome_2"]))
 
 	try:
 		while True:
 			try:
-				# Czekaj na komunikaty z wiadomościami
+				# Awaiting messages
 				(top, bottom) = queue.get(block=True, timeout=config.inactivity_timeout)
 
-				# Zaktualizuj górny wiersz
+				# Update top row
 				if top != None:
 					oled_top = top
 
-				# Zaktualizuj dolny wiersz
+				# Update bottom row
 				if bottom != None:
 					oled_bottom = bottom
 
-				# Zaktualizuj tekst na wyświetlaczu
+				# Update message on display
 				i2c_lock.acquire()
 				OLED_display_text(oled, oled_top, oled_bottom)
 				i2c_lock.release()
 
 			except Empty:
-				# Przy nieaktywności, wróć na ekran powitalny
+				# During inactivity period, return to initial message
 				i2c_lock.acquire()
 				OLED_display_text(oled, config.lang["welcome_1"], config.lang["welcome_2"])
 				i2c_lock.release()
 	finally:
-		# Sprzątanie po sobie
+		# Cleaining
 		oled.fill(0)
 		oled.show()
 
 #endregion ---------------------------------------------------------------------
 
-#region Uwierzytelnianie kodem -------------------------------------------------
+#region Code authorization -------------------------------------------------
 
 from smbus import SMBus
 
-# Wątek czytający dane z klawiatury
+# Thread reading keyboard
 def keyboard_thread(bus_id, i2c_addr, lcd_queue, update_callback, cancel_callback, submit_callback):
 
-	# Obiekt magistrali
+	# Bus object
 	bus = SMBus(bus_id)
 
-	# Dane klawiszy klawiatury
+	# Keys data
 	ROW_COUNT = 4
 	COL_COUNT = 3
 	KEY_MAP = ["#", "0", "*", "9", "8", "7", "6", "5", "4", "3", "2", "1"]
 
-	# Bufor na wpisane dane
+	# Buffer for written datas
 	buffer = ""
 
 	prev_number = None
@@ -374,129 +374,129 @@ def keyboard_thread(bus_id, i2c_addr, lcd_queue, update_callback, cancel_callbac
 				i2c_lock.acquire()
 				number = None
 
-				# Skanuj klawiaturę w poszukiwaniu wciśniętego klawisza
+				# Look for pressed key
 				for col in range(COL_COUNT):
-					col_scan = 0xFF & ~(1 << col) # Wyślij same jedynki, z wyzerowaną kolumną sprawdzającą
-					pin_vals = bus.read_byte_data(i2c_addr, col_scan) # Odczytaj aktualne dane
+					col_scan = 0xFF & ~(1 << col) # Send only ones, with zero on check column
+					pin_vals = bus.read_byte_data(i2c_addr, col_scan) # Read current data
 
-					# Znajdź wiersz o wartości zero, to będzie wciśnięty klawisz
+					# Find row with zero value, it has pressed key
 					for row in range(ROW_COUNT):
 						if not (pin_vals & ((1 << row) << COL_COUNT)):
 							number = row * COL_COUNT + col
 
-				# Znaleziono klawisz
+				# Found key
 				if number != prev_number:
 					if number is not None:
 						key = KEY_MAP[number]
 
-						# Anuluj - wyczyszczenie wejścia
+						# Cancel - clear input
 						if key == "#":
 							buffer = ""
 							cancel_callback(buffer, lcd_queue)
 
-						# OK - zatwierdzenie wejścia
+						# OK - confirming input
 						elif key == "*":
 							submit_callback(buffer, lcd_queue)
 							buffer = ""
 
-						# Zaktualizowanie wejścia
+						# Update input
 						else:
 							buffer += key
 							update_callback(buffer, lcd_queue)
 
 					prev_number = number
 
-			# Obsługa wyjątków
+			# Error handling
 			except OSError as e:
 				print("Keyboard thread error - ", e)
 			finally:
-				# Czyszczenie po sobie
+				# Cleaning
 				i2c_lock.release()
 
-			# Opóźnienie przed kolejnym pomiarem
+			# Delay between probing
 			time.sleep(0.02)
 
 	finally:
-		# Czyszczenie po sobie
+		# Cleaning
 		i2c_lock.release()
 
-# Funkcja wysyłająca zapytanie do serwera z kodem
+# Function for sending query with code
 def code_unlock(code, lcd_queue, type):
 
-	# Wyświetl wiadomość o ładowaniu
+	# Display loading message
 	lcd_queue.put((config.lang["code_loading"], None))
 
-	# Wyślij zapytanie
+	# Send query
 	response = session.get(f'{config.server_ip}/code/{code}?type={type}')
 	print("Response:", response.status_code, response.text)
 
-	# Zinterpretuj zwrócony kod
+	# Interpret response
 	if response.status_code == 200: # Sukces
 
-		# Odebranie i zapisanie ewentualnego ciasteczka
+		# Receiving and saving Cookie
 		print("Cookies:", session.cookies.get_dict())
 		state["bind_user"] = session.cookies.get_dict().get("bind_user", None)
 
-		# Rozpoczęcie procesu przypisania karty lub odblokowania drzwi
-		# w zależności od stanu wyczytanego z ciasteczka
+		# Starting binding card or unlocking process
+		# depending on state from cookie
 		if state["bind_user"] != None:
 			lcd_queue.put((config.lang["card_bind_1"], config.lang["card_bind_2"]))
 		else:
-			# Wiadomość sukcesu, z dodaną nazwą użytkownika i usuniętymi znakami diakrytycznymi
+			# Success message with added user name and deleted diacretic signs
 			lcd_queue.put((config.lang["auth_ok_1"].format(name=unidecode(response.text)), config.lang["auth_ok_2"].format(name=unidecode(response.text))))
 			door_queue.put(None)
 	else:
-		if response.status_code == 424: # Niewłaściwa karta
+		if response.status_code == 424: # Wrong card
 			lcd_queue.put((config.lang["code_wrong_1"], config.lang["code_wrong_2"]))
-		elif response.status_code == 433: # Nie ma takiego użytkownika
+		elif response.status_code == 433: # No such user
 			lcd_queue.put((config.lang["code_no_user_1"], config.lang["code_no_user_2"]))
-		elif response.status_code == 421: # Za dużo osób w pomieszczeniu
+		elif response.status_code == 421: # Too many users in a room
 			lcd_queue.put((config.lang["user_limit_1"], config.lang["user_limit_2"]))
-		elif response.status_code == 423: # Poza dopuszczalnymi godzinami
+		elif response.status_code == 423: # Outside of access hours
 			lcd_queue.put((config.lang["outside_hours_1"], config.lang["outside_hours_2"]))
-		elif response.status_code == 422: # Próbuje wyjść, ale wcześniej nie wszedł
+		elif response.status_code == 422: # tries to leave without entering first
 			lcd_queue.put((config.lang["not_in_room_1"], config.lang["not_in_room_2"]))
-		else: # Nieznany błąd
+		else: # Unknown error
 			lcd_queue.put((config.lang["unknown_error_1"], config.lang["unknown_error_2"]))
 
-# Funkcja wywoływana przy zaktualizowaniu kodu na wejściu
+# Function called during updating the code at entry
 def code_entry_update(code, lcd_queue):
 	lcd_queue.put((config.lang["code_controls"], "> " + "*" * len(code)))
 	print("Entry code:", code)
 
-# Funkcja wywoływana przy zatwierdzeniu kodu na wejściu
+# Function called during code submission at entry
 def code_entry_submit(code, lcd_queue):
 	print("Entry code submit:", code)
 	code_unlock(code, lcd_queue, "entry")
 
-# Funkcja wywoływana przy anulowaniu kodu na wejściu
+# Function called during code cancel at entry
 def code_entry_cancel(code, lcd_queue):
 	code_entry_update(code, lcd_queue)
 	print("Entry code cancel")
 
-# Funkcja wywoływana przy zaktualizowaniu kodu na wyjściu
+# Function called during updating the code at exit
 def code_exit_update(code, lcd_queue):
 	lcd_queue.put((config.lang["code_controls"], "> " + "*" * len(code)))
 	print("Exit code:", code)
 
-# Funkcja wywoływana przy zatwierdzeniu kodu na wyjściu
+# Function called during code submission at exit
 def code_exit_submit(code, lcd_queue):
 	print("Exit code submit:", code)
 	code_unlock(code, lcd_queue, "exit")
 
-# Funkcja wywoływana przy anulowaniu kodu na wyjściu
+# FFunction called during code cancel at exit
 def code_exit_cancel(code, lcd_queue):
 	code_exit_update(code, lcd_queue)
 	print("Exit code cancel")
 
 #endregion ---------------------------------------------------------------------
 
-#region Zarządzanie drzwiami i brzęczykiem -------------------------------------
+#region Managing door and buzzer -------------------------------------
 
-# Wątek zarządzający drzwiami i brzęczykiem
+# Thread for managing doors and buzzer
 def door_thread():
 
-	# Przygotowanie wyprowadzeń
+	# initialization setup
 	buzzer_pin = 19
 	GPIO.setup(buzzer_pin, GPIO.OUT)
 	buzzer_pwm = GPIO.PWM(buzzer_pin, 500)
@@ -505,41 +505,40 @@ def door_thread():
 	GPIO.setup(door_pin, GPIO.OUT)
 
 	try:
-		# Dźwięk przy pomyślnej inicjalizacji
+		# success initialization buzzing
 		buzz(buzzer_pwm, 0.1)
 
 		while True:
 
-			# Czekaj na komunikat otwarcia drzwi
+			# Await message
 			door_queue.get()
 
-			# Otwórz drzwi i zagraj dźwięk
+			# Open door and buzz
 			print("Door Opened!")
 			GPIO.output(door_pin, GPIO.HIGH)
 			buzz(buzzer_pwm, 3)
 			GPIO.output(door_pin, GPIO.LOW)
 			print("Door Closed!")
 
-			# Wyczyść kolejkę komunikatów w celu uniknięcia ciągłego
-			# otwierania i zamykanie drzwi przy nadmiernej liczbie
-			# wysłanych komunikatów
+			# Clear queue in case of constant
+			# opening and closing with too many messages
 			with door_queue.mutex:
 				door_queue.queue.clear()
 
 	finally:
-		# Czyszczenie po sobie
+		# Cleaning
 		buzzer_pwm.stop()
 		GPIO.output(door_pin, GPIO.LOW)
 
-# Funkcja grająca dźwięk na brzęczyku
+# Buzzing function
 def buzz(buzzer_pwm, t=0.5):
 
-	# Pominięcie wykonywaniu przy ustawionym wyciszeniu
+	# Skip execution in silent mode
 	if config.buzzer_mute:
 		time.sleep(t)
 		return
 
-	# Zagranie dźwięku za pomocą pwm
+	# Play sound with PWM
 	buzzer_pwm.start(0)
 
 	for dc in range(0, 101, 5):
@@ -550,42 +549,42 @@ def buzz(buzzer_pwm, t=0.5):
 
 #endregion ---------------------------------------------------------------------
 
-#region Inicjalizacja ----------------------------------------------------------
+#region Initialization ----------------------------------------------------------
 
 try:
 
-	# Wątek czytnika wejściowego
+	# Entry reader thread
 	thread_reader_entry = threading.Thread(target=card_thread, group=None, args=[0, 0, 23, LCD_queue_entry, card_entry])
 	thread_reader_entry.start()
 
-	# Wątek czytnika wyjściowego
+	# Exit reader thread
 	thread_reader_exit = threading.Thread(target=card_thread, group=None, args=[0, 1, 24, LCD_queue_exit, card_exit])
 	thread_reader_exit.start()
 
-	# Wątek wyświetlacza wejściowego
+	# Entry display thread
 	thread_lcd_entry = threading.Thread(target=LCD_thread, group=None, args=[0x27, LCD_queue_entry])
 	thread_lcd_entry.start()
 
-	# Wątek wyświetlacza wyjściowego
+	# Exit display thread
 	thread_oled_exit = threading.Thread(target=OLED_thread, group=None, args=[0x3c, LCD_queue_exit])
 	thread_oled_exit.start()
 
-	# Wątek drzwi
+	# Door thread
 	thread_door = threading.Thread(target=door_thread, group=None)
 	thread_door.start()
 
-	# Wątek klawiatury wejściowej
+	# Entry keyboard thread
 	thread_keyboard_entry = threading.Thread(target=keyboard_thread, group=None, args=[1, 0x20, LCD_queue_entry, code_entry_update, code_entry_cancel, code_entry_submit])
 	thread_keyboard_entry.start()
 
-	# Wątek klawiatury wyjściowej
+	# Exit keyboard thread
 	thread_keyboard_exit = threading.Thread(target=keyboard_thread, group=None, args=[1, 0x24, LCD_queue_exit, code_exit_update, code_exit_cancel, code_exit_submit])
 	thread_keyboard_exit.start()
 
-	# Komunikat o gotowości
+	# Ready message
 	print("Ready!")
 
-	# Oczekiwanie na zakończenie wszystkich wątków
+	# Await the end of all thread
 	thread_reader_entry.join()
 	thread_reader_exit.join()
 	thread_lcd_entry.join()
@@ -595,6 +594,6 @@ try:
 	thread_keyboard_exit.join()
 
 finally:
-	# Czyszczenie po sobie
+	# Cleaning
 	GPIO.cleanup()
 	exit(0)
