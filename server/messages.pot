@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-01 19:59+0100\n"
+"POT-Creation-Date: 2026-12-06 18:16+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,254 +17,154 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app.py:34
-msgid "Ten adres przyjmuje tylko POST!"
-msgstr ""
-
-#: app.py:35
-msgid "Dostęp tylko dla administratorów!"
-msgstr ""
-
-#: app.py:36
-msgid "Nieznany błąd!"
-msgstr ""
-
-#: app.py:37
-msgid "Niepoprawna karta!"
-msgstr ""
-
-#: app.py:38
-msgid "Niepoprawny kod!"
-msgstr ""
-
-#: app.py:39
-msgid "Limit użytkowników osiągnięty!"
-msgstr ""
-
-#: app.py:40
-msgid "Użytkownik nie jest w środku!"
-msgstr ""
-
-#: app.py:41
-msgid "Karta w użyciu przez kogoś innego!"
-msgstr ""
-
-#: app.py:42
-msgid "Nie podano użytkownika!"
-msgstr ""
-
-#: app.py:43
-msgid "Nie ma takiego użytkownika!"
-msgstr ""
-
-#: app.py:44
-msgid "Poza dopuszczalnymi godzinami!"
-msgstr ""
-
-#: app.py:83
+#: database.py:42
 #, python-format
 msgid "Registered user %(name)s"
 msgstr ""
 
-#: app.py:164
+#: database.py:117
 msgid "could not fetch log"
 msgstr ""
 
-#: app.py:168 app.py:183
+#: database.py:121 database.py:137
 #, python-format
 msgid "deleted user (%(id)s)"
 msgstr ""
 
-#: app.py:188 templates/admin.html:174
+#: database.py:142
 msgid "Poniedziałek"
 msgstr ""
 
-#: app.py:188 templates/admin.html:175
+#: database.py:142
 msgid "Wtorek"
 msgstr ""
 
-#: app.py:188 templates/admin.html:176
+#: database.py:142
 msgid "Środa"
 msgstr ""
 
-#: app.py:188 templates/admin.html:177
+#: database.py:142
 msgid "Czwartek"
 msgstr ""
 
-#: app.py:188 templates/admin.html:178
+#: database.py:143
 msgid "Piątek"
 msgstr ""
 
-#: app.py:188 templates/admin.html:179
+#: database.py:143
 msgid "Sobota"
 msgstr ""
 
-#: app.py:188 templates/admin.html:180
+#: database.py:143
 msgid "Niedziela"
 msgstr ""
 
-#: app.py:218
+#: database.py:174
 msgid "<Nieznany użytkownik>"
 msgstr ""
 
-#: app.py:244
-msgid " zalogował się"
+#: errors.py:5
+msgid "Ten adres przyjmuje tylko POST!"
 msgstr ""
 
-#: app.py:264
-msgid "Niepowodzenie logowania!"
+#: errors.py:6
+msgid "Dostęp tylko dla administratorów!"
 msgstr ""
 
-#: app.py:382
+#: errors.py:7
+msgid "Nieznany błąd!"
+msgstr ""
+
+#: errors.py:8
+msgid "Niepoprawna karta!"
+msgstr ""
+
+#: errors.py:9
+msgid "Niepoprawny kod!"
+msgstr ""
+
+#: errors.py:10
+msgid "Limit użytkowników osiągnięty!"
+msgstr ""
+
+#: errors.py:11
+msgid "Użytkownik nie jest w środku!"
+msgstr ""
+
+#: errors.py:12
+msgid "Karta w użyciu przez kogoś innego!"
+msgstr ""
+
+#: errors.py:13
+msgid "Nie podano użytkownika!"
+msgstr ""
+
+#: errors.py:14
+msgid "Nie ma takiego użytkownika!"
+msgstr ""
+
+#: errors.py:15
+msgid "Poza dopuszczalnymi godzinami!"
+msgstr ""
+
+#: routes/config.py:31
 msgid "Zmieniono konfigurację."
 msgstr ""
 
-#: app.py:406
+#: routes/index.py:23
+msgid " zalogował się"
+msgstr ""
+
+#: routes/index.py:43
+msgid "Niepowodzenie logowania!"
+msgstr ""
+
+#: routes/permsadd.py:31
 msgid "Niewłaściwy przedział czasu!"
 msgstr ""
 
-#: app.py:415
+#: routes/permsadd.py:40
 msgid " dodał uprawnienia "
 msgstr ""
 
-#: app.py:419
+#: routes/permsadd.py:44
 msgid "Nadano uprawnienia."
 msgstr ""
 
-#: app.py:423
+#: routes/permsadd.py:48
 msgid "Nie udało się nadać uprawnień!"
 msgstr ""
 
-#: app.py:450
+#: routes/permsdelete.py:33
 msgid "Odebrano uprawnienia."
 msgstr ""
 
-#: app.py:455
+#: routes/permsdelete.py:38
 msgid "Nie udało się odebrać uprawnień!"
 msgstr ""
 
-#: app.py:485
+#: routes/useradd.py:36
 msgid " dodał użytkownika "
 msgstr ""
 
-#: app.py:489
+#: routes/useradd.py:40
 msgid "Dodano pracownika."
 msgstr ""
 
-#: app.py:494
+#: routes/useradd.py:45
 msgid "Nie udało się dodać pracownika!"
 msgstr ""
 
-#: app.py:516
+#: routes/userdelete.py:28
 msgid " usunął użytkownika "
 msgstr ""
 
-#: app.py:520
+#: routes/userdelete.py:32
 msgid "Usunięto pracownika."
 msgstr ""
 
-#: app.py:525
+#: routes/userdelete.py:37
 msgid "Nie udało się usunąć pracownika!"
-msgstr ""
-
-#: templates/admin.html:18
-msgid "Witaj, "
-msgstr ""
-
-#: templates/admin.html:27
-msgid "Kod jednorazowy: "
-msgstr ""
-
-#: templates/admin.html:30
-msgid "Kod rejestracji karty: "
-msgstr ""
-
-#: templates/admin.html:36
-msgid "Aktualnie w pomieszczeniu:"
-msgstr ""
-
-#: templates/admin.html:39 templates/admin.html:139
-msgid "Użytkownik"
-msgstr ""
-
-#: templates/admin.html:40
-msgid "Pobyt od"
-msgstr ""
-
-#: templates/admin.html:56
-msgid "Konfiguracja:"
-msgstr ""
-
-#: templates/admin.html:58
-msgid "Limit osób: "
-msgstr ""
-
-#: templates/admin.html:62
-msgid "Generuj kody jednorazowe"
-msgstr ""
-
-#: templates/admin.html:65
-msgid "Czas kodów jednorazowych: "
-msgstr ""
-
-#: templates/admin.html:77
-msgid "Wprowadź zmiany"
-msgstr ""
-
-#: templates/admin.html:106
-msgid "Usuń"
-msgstr ""
-
-#: templates/admin.html:106
-msgid "Nie można usunąć innych administratorów!"
-msgstr ""
-
-#: templates/admin.html:119 templates/index.html:20
-msgid "Nazwa Użytkownika"
-msgstr ""
-
-#: templates/admin.html:121
-msgid "Imię i Nazwisko"
-msgstr ""
-
-#: templates/admin.html:123 templates/index.html:23
-msgid "Hasło"
-msgstr ""
-
-#: templates/admin.html:127
-msgid "Uprawnienia administratora"
-msgstr ""
-
-#: templates/admin.html:130
-msgid "Zajerestruj"
-msgstr ""
-
-#: templates/admin.html:136 templates/user.html:36
-msgid "Prawa dostępu:"
-msgstr ""
-
-#: templates/admin.html:140 templates/user.html:39
-msgid "Dzień tygodnia"
-msgstr ""
-
-#: templates/admin.html:141 templates/user.html:40
-msgid "Godziny"
-msgstr ""
-
-#: templates/admin.html:173
-msgid "Wybierz..."
-msgstr ""
-
-#: templates/admin.html:183
-msgid "Godziny dostępu:"
-msgstr ""
-
-#: templates/admin.html:191 templates/user.html:56
-msgid "Log aktywności:"
-msgstr ""
-
-#: templates/admin.html:205
-msgid "(brak)"
 msgstr ""
 
 #: templates/index.html:5
@@ -273,6 +173,14 @@ msgstr ""
 
 #: templates/index.html:18
 msgid "Zaloguj się:"
+msgstr ""
+
+#: templates/index.html:20
+msgid "Nazwa Użytkownika"
+msgstr ""
+
+#: templates/index.html:23
+msgid "Hasło"
 msgstr ""
 
 #: templates/index.html:26
@@ -285,6 +193,10 @@ msgstr ""
 
 #: templates/index.html:30
 msgid "Nie posiadasz konta w systemie? Poproś administratora o utworzenie go."
+msgstr ""
+
+#: templates/user.html:5
+msgid "Twoje konto w systemie drzwi"
 msgstr ""
 
 #: templates/user.html:18
@@ -301,5 +213,25 @@ msgstr ""
 
 #: templates/user.html:30
 msgid "Kod rejestracji karty:"
+msgstr ""
+
+#: templates/user.html:36
+msgid "Prawa dostępu:"
+msgstr ""
+
+#: templates/user.html:39
+msgid "Dzień tygodnia"
+msgstr ""
+
+#: templates/user.html:40
+msgid "Godziny"
+msgstr ""
+
+#: templates/user.html:50
+msgid "(brak)"
+msgstr ""
+
+#: templates/user.html:56
+msgid "Log aktywności:"
 msgstr ""
 

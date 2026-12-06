@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Zarządzanie systemem drzwi</title>
+    <title>{{_('Zarządzanie systemem drzwi')}}</title>
     <link type="text/css" rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
@@ -47,7 +47,7 @@
                 </tr>
             {% endfor %}
         {% else %}
-            <tr><td>(brak)</td><td></td></tr>
+            <tr><td>{{_('(brak)</td><td></td></tr>
         {% endif %}
     </table>
 </div>
@@ -66,12 +66,12 @@
         <br>
         <label>
             <input type="checkbox" name="enforce_access_hours" {% if config.enforce_access_hours == 1 %}checked{% endif %}>
-            Sprawdzaj godziny wejścia
+            {{_('Sprawdzaj godziny wejścia')}}
         </label>
         <br>
         <label>
             <input type="checkbox" name="require_password" {% if config.require_password == 1 %}checked{% endif %}>
-            Wymagaj hasła
+            {{_('Wymagaj hasła')}}
         </label>
         <br>
         <input type="submit" value={{_('Wprowadź zmiany')}}/>
@@ -79,14 +79,14 @@
 </div>
 
 <div class="container">
-    <h2>Użytkownicy:</h2>
+    <h2>{{_('Użytkownicy:')}}</h2>
     <table>
         <tr>
             <th>ID</th>
-            <th>Użytkownik</th>
-            <th>Imię i Nazwisko</th>
-            <th>Typ</th>
-            <th>ID Karty</th>
+            <th>{{_('Użytkownik')}}</th>
+            <th>{{_('Imię i Nazwisko')}}</th>
+            <th>{{_('Typ')}}</th>
+            <th>{{_('ID Karty')}}</th>
             <th></th>
         </tr>
         {% if users %}
@@ -109,11 +109,11 @@
             </tr>
             {% endfor %}
         {% else %}
-            <tr><td></td><td>(brak)</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td>{{_('(brak)')}}</td><td></td><td></td><td></td><td></td></tr>
         {% endif %}
     </table>
 
-    <h3>Zarejestruj użytkownika:</h3>
+    <h3>{{_('Zarejestruj użytkownika:')}}</h3>
     <form action="/useradd" method ="POST">
 
         <input type= "text" name="name" placeholder={{_('Nazwa Użytkownika')}} required>
@@ -155,20 +155,20 @@
             </tr>
             {% endfor %}
         {% else %}
-            <tr><td>(brak)</td><td></td><td></td><td></td></tr>
+            <tr><td>{{_('(brak)')}}</td><td></td><td></td><td></td></tr>
         {% endif %}
     </table>
 
-    <h3>Dodaj prawa dostępu:</h3>
+    <h3>{{_('Dodaj prawa dostępu:')}}</h3>
     <form action="/permsadd" method ="POST">
-        Użytkownik:
+        {{_('Użytkownik:')}}
         <select name="user_id">
             {% for user in users %}
             <option value="{{ user.id }}">{{ user.display_name }} ({{ user.name }})</option>
             {% endfor %}
         </select>
         <br>
-        Dzień tygodnia:
+        {{_('Dzień tygodnia:')}}
         <select name="week_day">
             <option value="" selected disabled hidden>{{_('Wybierz...')}}</option>
             <option value="1">{{_('Poniedziałek')}}</option>
@@ -183,7 +183,7 @@
         {{_('Godziny dostępu:')}}
         <input type="time", name="start_hour" required> - <input type="time", name="end_hour" required>
         <br>
-        <input type="submit" value="Dodaj"/>
+        <input type="submit" value={{_('Dodaj')}}/>
     </form>
 </div>
 

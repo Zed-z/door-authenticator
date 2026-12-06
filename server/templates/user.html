@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Twoje konto w systemie drzwi</title>
+    <title>{{_('Twoje konto w systemie drzwi')}}</title>
     <link type="text/css" rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
@@ -47,7 +47,7 @@
             </tr>
             {% endfor %}
         {% else %}
-            <tr><td>(brak)</td><td></td></tr>
+            <tr><td>{{_('(brak)')}}</td><td></td></tr>
         {% endif %}
     </table>
 </div>
