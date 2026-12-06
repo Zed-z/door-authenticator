@@ -234,7 +234,7 @@ msgstr "Hours"
 
 #: templates/user.html:50
 msgid "(brak)"
-msgstr "(lack)"
+msgstr "(None)"
 
 #: templates/user.html:56
 msgid "Log aktywności:"
