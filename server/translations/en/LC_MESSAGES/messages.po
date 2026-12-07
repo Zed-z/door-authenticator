@@ -63,7 +63,7 @@ msgstr "Sunday"
 #: database.py:174
 #, fuzzy
 msgid "<Nieznany użytkownik>"
-msgstr "User not specified!"
+msgstr "<Unspecified user>"
 
 #: errors.py:5
 msgid "Ten adres przyjmuje tylko POST!"

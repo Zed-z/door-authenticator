@@ -64,7 +64,7 @@ msgstr "Niedziela"
 #: database.py:174
 #, fuzzy
 msgid "<Nieznany użytkownik>"
-msgstr "Nie podano użytkownika!"
+msgstr "<Nieznany użytkownik>"
 
 #: errors.py:5
 msgid "Ten adres przyjmuje tylko POST!"
@@ -201,7 +201,7 @@ msgstr "Nie posiadasz konta w systemie? Poproś administratora o utworzenie go."
 #: templates/user.html:5
 #, fuzzy
 msgid "Twoje konto w systemie drzwi"
-msgstr "Logowanie do systemu drzwi"
+msgstr "Twoje konto w systemie drzwi"
 
 #: templates/user.html:18
 msgid "Witaj,"
