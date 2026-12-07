@@ -15,6 +15,18 @@
 <div class="center">
 
 <div class="container">
+    <h1>{{_('Witaj w systemie drzwi!')}}</h1>
+    <p>{{_('Zaloguj się, aby uzyskać dostęp do pomieszczenia.')}}</p>
+    <form action="/setlang" method="GET">
+        <p>{{_('Wybierz język:')}}</p>
+        <select name="lang" onchange="this.form.submit()">
+            <option value="en" {% if session.lang == 'en' %}selected{% endif %}>English</option>
+            <option value="pl" {% if session.lang == 'pl' %}selected{% endif %}>Polski</option>
+        </select>
+    </form>
+</div> 
+
+<div class="container">
     <h2>{{_('Zaloguj się:')}}</h2>
     <form action="/" method ="POST">
         <input type="text" name="login" placeholder={{_('Nazwa Użytkownika')}} required>
