@@ -16,6 +16,13 @@
 
 <div class="container">
     <h1> {{_('Witaj, ')}} <span class="username">{{ admin.display_name }}</span>!</h1>
+    <form action="/setlang" method="GET">
+        <p>{{_('Wybierz język:')}}</p>
+        <select name="lang" onchange="this.form.submit()">
+            <option value="en" {% if session.lang == 'en' %}selected{% endif %}>English</option>
+            <option value="pl" {% if session.lang == 'pl' %}selected{% endif %}>Polski</option>
+        </select>
+    </form>
     <form action="/logout">
         <input type="submit" value="Wyloguj się"/>
     </form>
