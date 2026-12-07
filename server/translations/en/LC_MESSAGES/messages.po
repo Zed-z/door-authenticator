@@ -61,7 +61,6 @@ msgid "Niedziela"
 msgstr "Sunday"
 
 #: database.py:174
-#, fuzzy
 msgid "<Nieznany użytkownik>"
 msgstr "<Unspecified user>"
 
@@ -170,30 +169,26 @@ msgid "Nie udało się usunąć pracownika!"
 msgstr "Failed to remove employee!"
 
 #: templates/admin.html:5
-#, fuzzy
 msgid "Zarządzanie systemem drzwi"
 msgstr "Login to the door system"
 
 #: templates/admin.html:18
-#, fuzzy
 msgid "Witaj, "
 msgstr "Hello,"
 
 #: templates/admin.html:20 templates/index.html:21 templates/user.html:20
 msgid "Wybierz język:"
-msgstr ""
+msgstr "Select Language"
 
 #: templates/admin.html:27 templates/user.html:27
 msgid "Wyloguj się"
-msgstr "Logout"
+msgstr "Log out"
 
 #: templates/admin.html:34
-#, fuzzy
 msgid "Kod jednorazowy: "
 msgstr "One-time code:"
 
 #: templates/admin.html:37
-#, fuzzy
 msgid "Kod rejestracji karty: "
 msgstr "Card registration code:"
 
@@ -202,7 +197,6 @@ msgid "Aktualnie w pomieszczeniu:"
 msgstr "Currently in room: "
 
 #: templates/admin.html:46 templates/admin.html:93 templates/admin.html:146
-#, fuzzy
 msgid "Użytkownik"
 msgstr "Username"
 
@@ -216,23 +210,20 @@ msgid "(brak)"
 msgstr "(None)"
 
 #: templates/admin.html:63
-#, fuzzy
 msgid "Konfiguracja:"
-msgstr "Configuration changed."
+msgstr "Configuration:"
 
 #: templates/admin.html:65
 msgid "Limit osób: "
 msgstr "User limit: "
 
 #: templates/admin.html:69
-#, fuzzy
 msgid "Generuj kody jednorazowe"
-msgstr "One-time code:"
+msgstr "Generate one-time code"
 
 #: templates/admin.html:72
-#, fuzzy
 msgid "Czas kodów jednorazowych: "
-msgstr "One-time code:"
+msgstr "One-time code time:"
 
 #: templates/admin.html:76
 msgid "Sprawdzaj godziny wejścia"
@@ -247,7 +238,6 @@ msgid "Wprowadź zmiany"
 msgstr "Make changes"
 
 #: templates/admin.html:89
-#, fuzzy
 msgid "Użytkownicy:"
 msgstr "Username"
 
@@ -272,7 +262,6 @@ msgid "Nie można usunąć innych administratorów!"
 msgstr "You can't delete other administrators"
 
 #: templates/admin.html:123
-#, fuzzy
 msgid "Zarejestruj użytkownika:"
 msgstr "Username"
 
@@ -305,17 +294,14 @@ msgid "Godziny"
 msgstr "Hours"
 
 #: templates/admin.html:169
-#, fuzzy
 msgid "Dodaj prawa dostępu:"
 msgstr "Access rights:"
 
 #: templates/admin.html:171
-#, fuzzy
 msgid "Użytkownik:"
 msgstr "Username"
 
 #: templates/admin.html:178
-#, fuzzy
 msgid "Dzień tygodnia:"
 msgstr "Day of the week"
 
@@ -324,12 +310,10 @@ msgid "Wybierz..."
 msgstr "Select..."
 
 #: templates/admin.html:190
-#, fuzzy
 msgid "Godziny dostępu:"
 msgstr "Hours"
 
 #: templates/admin.html:193
-#, fuzzy
 msgid "Dodaj"
 msgstr "Add"
 
@@ -342,7 +326,6 @@ msgid "Logowanie do systemu drzwi"
 msgstr "Login to the door system"
 
 #: templates/index.html:18
-#, fuzzy
 msgid "Witaj w systemie drzwi!"
 msgstr "Login to the door system"
 
@@ -360,7 +343,7 @@ msgstr "password"
 
 #: templates/index.html:40
 msgid "Zaloguj się"
-msgstr "Login"
+msgstr "Log in"
 
 #: templates/index.html:42
 msgid "Nie posiadasz konta w systemie? Poproś administratora o utworzenie go."
@@ -369,7 +352,6 @@ msgstr ""
 " it."
 
 #: templates/user.html:5
-#, fuzzy
 msgid "Twoje konto w systemie drzwi"
 msgstr "Login to the door system"
 

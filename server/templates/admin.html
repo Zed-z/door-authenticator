@@ -24,7 +24,7 @@
         </select>
     </form>
     <form action="/logout">
-        <input type="submit" value={{_("Wyloguj się")}}/>
+        <input type="submit" value="{{_("Wyloguj się")}}"/>
     </form>
 </div>
 
@@ -81,7 +81,7 @@
             {{_('Wymagaj hasła')}}
         </label>
         <br>
-        <input type="submit" value={{_('Wprowadź zmiany')}}/>
+        <input type="submit" value="{{_('Wprowadź zmiany')}}"/>
     </form>
 </div>
 
@@ -110,7 +110,7 @@
                         <input type="submit" value="Usuń"/>
                     </form>
                     {% else %}
-                    <input type="button" value={{_('Usuń')}} title={{_('Nie można usunąć innych administratorów!')}} disabled/>
+                    <input type="button" value="{{_('Usuń')}}" title="{{_('Nie można usunąć innych administratorów!')}}" disabled/>
                     {% endif %}
                 </td>
             </tr>
@@ -123,18 +123,18 @@
     <h3>{{_('Zarejestruj użytkownika:')}}</h3>
     <form action="/useradd" method ="POST">
 
-        <input type= "text" name="name" placeholder={{_('Nazwa Użytkownika')}} required>
+        <input type= "text" name="name" placeholder="{{_('Nazwa Użytkownika')}}" required>
         <br>
-        <input type= "text" name="display_name" placeholder={{_('Imię i Nazwisko')}} required>
+        <input type= "text" name="display_name" placeholder="{{_('Imię i Nazwisko')}}" required>
         <br>
-        <input type= "password" name="passwd" placeholder={{_('Hasło')}} required>
+        <input type= "password" name="passwd" placeholder="{{_('Hasło')}}" required>
         <br>
         <label>
             <input type="checkbox" name="is_admin", value="true">
             {{_('Uprawnienia administratora')}}
         </label>
         <br>
-        <input type="submit" value={{_('Zajerestruj')}}>
+        <input type="submit" value="{{_('Zajerestruj')}}">
 
     </form>
 </div>
@@ -190,7 +190,7 @@
         {{_('Godziny dostępu:')}}
         <input type="time", name="start_hour" required> - <input type="time", name="end_hour" required>
         <br>
-        <input type="submit" value={{_('Dodaj')}}/>
+        <input type="submit" value="{{_('Dodaj')}}"/>
     </form>
 </div>
 
