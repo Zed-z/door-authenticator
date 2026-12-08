@@ -6,6 +6,7 @@ import queue
 from queue import Empty
 import requests
 from unidecode import unidecode
+from request_auth import signed_json_request
 
 GPIO.setmode(GPIO.BCM)
 #enregion
@@ -178,7 +179,9 @@ def card_unlock(id, lcd_queue, type):
 	lcd_queue.put((config.lang["card_loading"], ""))
 
 	# Send query
-	response = session.get(f'{config.server_ip}/card/{id}?type={type}')
+	response = signed_json_request(
+		session, config.server_ip, "/card", {"card_id": str(id), "type": type}
+	)
 	print("Response:", response.status_code, response.text)
 
 	# Interpret response
@@ -204,7 +207,9 @@ def card_bind(id, lcd_queue):
 	lcd_queue.put((config.lang["card_loading"], ""))
 
 	# Send query
-	response = session.get(f'{config.server_ip}/card_bind/{id}')
+	response = signed_json_request(
+		session, config.server_ip, "/card_bind", {"card_id": str(id)}
+	)
 	print("Response:", response.status_code, response.text)
 
 	# Interpret response
@@ -427,7 +432,9 @@ def code_unlock(code, lcd_queue, type):
 	lcd_queue.put((config.lang["code_loading"], None))
 
 	# Send query
-	response = session.get(f'{config.server_ip}/code/{code}?type={type}')
+	response = signed_json_request(
+		session, config.server_ip, "/code", {"code": code, "type": type}
+	)
 	print("Response:", response.status_code, response.text)
 
 	# Interpret response

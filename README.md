@@ -5,19 +5,21 @@ Supported authentication methods: RFID cards, one-time codes.
 Users and Administrators can log into a web interface, where they can manage information and view events related to their accounts.
 
 
-## Technologies used:
+## Technologies used
 
 - **Python** - entry teminals running on a Raspberry Pi Zero 2
 - **Flask** - web interface, request handlign
 - **Flask-SQLAlchemy** - database management, storing system and user data
 - **bcrypt** - used for encrypting login information
 
-## Required packages:
+## Setup
 
-﻿  Required python packages are in `requirements.txt`
-
-  
-
+- Required python packages are in `requirements.txt`
+- Generate a secret of at least 32 bytes:
+	```sh
+	python -c "import secrets; print(secrets.token_hex(32))"
+	```
+	and put it in `server/.env` and `terminal/.env` as `DOOR_AUTHENTICATOR_API_KEY`.
 
 # door-authenticator - system kontroli dostępu
 
@@ -26,13 +28,18 @@ Wspierane metody uwierzytelniania: karty RFID, kody jednorazowe.
 Użytkownicy i Administratorzy mogą logować się do systemu poprzez witrynę internetową, gdzie mają dostęp do przyznanych im funkcji administracyjnych oraz podgląd dotyczących ich informacji.
 
 
-## Technologie:
+## Technologie
 
 - **Python** - obsługa terminali wejściowych z wykorzystaniem Raspberry Pi Zero 2
 - **Flask** - witryna internetowa, obsługa żądań użytkowników
 - **Flask-SQLAlchemy** - używany do zarządzania bazą danych przechowującą aktualne informacje o stanie systemu i użytkownikach
 - **bcrypt** - używany do szyfrowania danych logowania użytkowników
 
-## Wymagane Biblioteki
+## Instalacja
 
-﻿  Opisane w pliku `requirements.txt`
+- Wymagane biblioteki są w pliku `requirements.txt`
+- Wygeneruj sekret o długości co najmniej 32 bajtów:
+	```sh
+	python -c "import secrets; print(secrets.token_hex(32))"
+	```
+	i umieść go w `server/.env` and `terminal/.env` jako `DOOR_AUTHENTICATOR_API_KEY`.

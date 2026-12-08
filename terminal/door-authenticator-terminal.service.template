@@ -7,6 +7,7 @@ After=network-online.target
 Type=simple
 User={{USER}}
 WorkingDirectory={{APP_DIR}}
+EnvironmentFile={{APP_DIR}}/.env
 ExecStart={{APP_DIR}}/venv/bin/python -u {{APP_DIR}}/terminal.py
 Restart=on-failure
 RestartSec=5

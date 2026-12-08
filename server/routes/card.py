@@ -5,17 +5,18 @@ from flask import request
 
 from . import bp
 from database import Users, UserPresence, db, Config, check_access_hours, Logs
+from device_auth import require_terminal_signature
 from errors import errors
 
 
-@bp.route("/card/<string:card_id>",methods=['POST','GET'])
-def handle_card(card_id):
-
-    # Type of used terminal - exit / entry (default to entry)
-    type = request.args.get('type', "entry") # entry / exit
+@bp.route("/card", methods=["POST"])
+@require_terminal_signature
+def handle_card():
+    payload = request.get_json(silent=True)
+    card_id = payload.get("card_id")
+    type = payload.get("type", "entry")
 
     try:
-
         # Check if user with this card exists
         user = Users.query.filter(Users.card_id == card_id).first()
         now = datetime.now()

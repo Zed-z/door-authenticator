@@ -5,12 +5,16 @@ from flask import request, make_response
 
 from . import bp
 from database import AccessCodes, db, Users, UserPresence, Config, check_access_hours, Logs
+from device_auth import require_terminal_signature
 from errors import errors
 
 
-@bp.route("/code/<string:code>",methods=['POST','GET'])
-def handle_code(code):
-    type = request.args.get('type', "entry") # entry / exit
+@bp.route("/code", methods=["POST"])
+@require_terminal_signature
+def handle_code():
+    payload = request.get_json(silent=True)
+    code = payload.get("code")
+    type = payload.get("type", "entry")
 
     try:
         # Remove expired codes

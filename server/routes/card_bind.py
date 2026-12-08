@@ -4,11 +4,16 @@ from flask import request, make_response
 
 from . import bp
 from database import Users, db, Logs
+from device_auth import require_terminal_signature
 from errors import errors
 
 
-@bp.route("/card_bind/<string:card_id>",methods=['POST','GET'])
-def handle_card_bind(card_id):
+@bp.route("/card_bind", methods=["POST"])
+@require_terminal_signature
+def handle_card_bind():
+    payload = request.get_json(silent=True)
+    card_id = payload.get("card_id")
+
     try:
         # user's cookie id for assigning
         bind_user = request.cookies.get('bind_user')
