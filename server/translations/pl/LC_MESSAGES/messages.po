@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 23:26+0100\n"
+"POT-Creation-Date: 2026-12-08 17:04+0100\n"
 "PO-Revision-Date: 2026-12-01 18:32+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -33,31 +33,31 @@ msgstr "could not fetch log"
 msgid "deleted user (%(id)s)"
 msgstr "deleted user (%(id)s)"
 
-#: database.py:142 templates/admin.html:181
+#: database.py:142 templates/admin.html:174
 msgid "Poniedziałek"
 msgstr "Poniedziałek"
 
-#: database.py:142 templates/admin.html:182
+#: database.py:142 templates/admin.html:175
 msgid "Wtorek"
 msgstr "Wtorek"
 
-#: database.py:142 templates/admin.html:183
+#: database.py:142 templates/admin.html:176
 msgid "Środa"
 msgstr "Środa"
 
-#: database.py:142 templates/admin.html:184
+#: database.py:142 templates/admin.html:177
 msgid "Czwartek"
 msgstr "Czwartek"
 
-#: database.py:143 templates/admin.html:185
+#: database.py:143 templates/admin.html:178
 msgid "Piątek"
 msgstr "Piątek"
 
-#: database.py:143 templates/admin.html:186
+#: database.py:143 templates/admin.html:179
 msgid "Sobota"
 msgstr "Sobota"
 
-#: database.py:143 templates/admin.html:187
+#: database.py:143 templates/admin.html:180
 msgid "Niedziela"
 msgstr "Niedziela"
 
@@ -180,161 +180,157 @@ msgstr "Logowanie do systemu drzwi"
 msgid "Witaj, "
 msgstr "Witaj,"
 
-#: templates/admin.html:20 templates/index.html:21 templates/user.html:20
-msgid "Wybierz język:"
-msgstr "Wybierz język:"
-
-#: templates/admin.html:27 templates/user.html:27
+#: templates/admin.html:20 templates/user.html:20
 msgid "Wyloguj się"
 msgstr "Wyloguj się"
 
-#: templates/admin.html:34
+#: templates/admin.html:27
 #, fuzzy
 msgid "Kod jednorazowy: "
 msgstr "Kod jednorazowy:"
 
-#: templates/admin.html:37
+#: templates/admin.html:30
 #, fuzzy
 msgid "Kod rejestracji karty: "
 msgstr "Kod rejestracji karty:"
 
-#: templates/admin.html:43
+#: templates/admin.html:36
 msgid "Aktualnie w pomieszczeniu:"
 msgstr "Aktualnie w pomieszczeniu:"
 
-#: templates/admin.html:46 templates/admin.html:93 templates/admin.html:146
+#: templates/admin.html:39 templates/admin.html:86 templates/admin.html:139
 #, fuzzy
 msgid "Użytkownik"
 msgstr "Nazwa Użytkownika"
 
-#: templates/admin.html:47
+#: templates/admin.html:40
 msgid "Pobyt od"
 msgstr "Pobyt od"
 
-#: templates/admin.html:57 templates/admin.html:119 templates/admin.html:165
-#: templates/admin.html:212 templates/user.html:57
+#: templates/admin.html:50 templates/admin.html:112 templates/admin.html:158
+#: templates/admin.html:205 templates/user.html:50
 msgid "(brak)"
 msgstr "(brak)"
 
-#: templates/admin.html:63
+#: templates/admin.html:56
 #, fuzzy
 msgid "Konfiguracja:"
 msgstr "Zmieniono konfigurację."
 
-#: templates/admin.html:65
+#: templates/admin.html:58
 msgid "Limit osób: "
 msgstr "Limit osób: "
 
-#: templates/admin.html:69
+#: templates/admin.html:62
 #, fuzzy
 msgid "Generuj kody jednorazowe"
 msgstr "Kod jednorazowy:"
 
-#: templates/admin.html:72
+#: templates/admin.html:65
 #, fuzzy
 msgid "Czas kodów jednorazowych: "
 msgstr "Kod jednorazowy:"
 
-#: templates/admin.html:76
+#: templates/admin.html:69
 msgid "Sprawdzaj godziny wejścia"
 msgstr "Sprawdzaj godziny wejścia"
 
-#: templates/admin.html:81
+#: templates/admin.html:74
 msgid "Wymagaj hasła"
 msgstr "Wymagaj hasła"
 
-#: templates/admin.html:84
+#: templates/admin.html:77
 msgid "Wprowadź zmiany"
 msgstr "Wprowadź zmiany"
 
-#: templates/admin.html:89
+#: templates/admin.html:82
 #, fuzzy
 msgid "Użytkownicy:"
 msgstr "Nazwa Użytkownika"
 
-#: templates/admin.html:94 templates/admin.html:128
+#: templates/admin.html:87 templates/admin.html:121
 msgid "Imię i Nazwisko"
 msgstr "Imię i Nazwisko"
 
-#: templates/admin.html:95
+#: templates/admin.html:88
 msgid "Typ"
 msgstr "Typ"
 
-#: templates/admin.html:96
+#: templates/admin.html:89
 msgid "ID Karty"
 msgstr "ID Karty"
 
-#: templates/admin.html:113
+#: templates/admin.html:103 templates/admin.html:106 templates/admin.html:152
 msgid "Usuń"
 msgstr "Usuń"
 
-#: templates/admin.html:113
+#: templates/admin.html:106
 msgid "Nie można usunąć innych administratorów!"
 msgstr "Nie można usunąć innych administratorów!"
 
-#: templates/admin.html:123
+#: templates/admin.html:116
 #, fuzzy
 msgid "Zarejestruj użytkownika:"
 msgstr "Nazwa Użytkownika"
 
-#: templates/admin.html:126 templates/index.html:32
+#: templates/admin.html:119 templates/index.html:32
 msgid "Nazwa Użytkownika"
 msgstr "Nazwa Użytkownika"
 
-#: templates/admin.html:130 templates/index.html:35
+#: templates/admin.html:123 templates/index.html:35
 msgid "Hasło"
 msgstr "Hasło"
 
-#: templates/admin.html:134
+#: templates/admin.html:127
 msgid "Uprawnienia administratora"
 msgstr "Uprawnienia administratora"
 
-#: templates/admin.html:137
+#: templates/admin.html:130
 msgid "Zajerestruj"
 msgstr "Zajerestruj"
 
-#: templates/admin.html:143 templates/user.html:43
+#: templates/admin.html:136 templates/user.html:36
 msgid "Prawa dostępu:"
 msgstr "Prawa dostępu:"
 
-#: templates/admin.html:147 templates/user.html:46
+#: templates/admin.html:140 templates/user.html:39
 msgid "Dzień tygodnia"
 msgstr "Dzień tygodnia"
 
-#: templates/admin.html:148 templates/user.html:47
+#: templates/admin.html:141 templates/user.html:40
 msgid "Godziny"
 msgstr "Godziny"
 
-#: templates/admin.html:169
+#: templates/admin.html:162
 #, fuzzy
 msgid "Dodaj prawa dostępu:"
 msgstr "Prawa dostępu:"
 
-#: templates/admin.html:171
+#: templates/admin.html:164
 #, fuzzy
 msgid "Użytkownik:"
 msgstr "Nazwa Użytkownika"
 
-#: templates/admin.html:178
+#: templates/admin.html:171
 #, fuzzy
 msgid "Dzień tygodnia:"
 msgstr "Dzień tygodnia"
 
-#: templates/admin.html:180
+#: templates/admin.html:173
 msgid "Wybierz..."
 msgstr "Wybierz..."
 
-#: templates/admin.html:190
+#: templates/admin.html:183
 #, fuzzy
 msgid "Godziny dostępu:"
 msgstr "Godziny"
 
-#: templates/admin.html:193
+#: templates/admin.html:186
 #, fuzzy
 msgid "Dodaj"
 msgstr "Środa"
 
-#: templates/admin.html:198 templates/user.html:63
+#: templates/admin.html:191 templates/user.html:56
 msgid "Log aktywności:"
 msgstr "Log aktywności:"
 
@@ -351,13 +347,13 @@ msgstr "Twoje konto w systemie drzwi"
 msgid "Zaloguj się, aby uzyskać dostęp do pomieszczenia."
 msgstr "Zaloguj się, aby uzyskać dostęp do pomieszczenia."
 
+#: templates/index.html:21
+msgid "Wybierz język:"
+msgstr "Wybierz język:"
+
 #: templates/index.html:30
 msgid "Zaloguj się:"
 msgstr "Zaloguj się:"
-
-#: templates/index.html:38
-msgid "password"
-msgstr "password"
 
 #: templates/index.html:40
 msgid "Zaloguj się"
@@ -376,11 +372,14 @@ msgstr "Twoje konto w systemie drzwi"
 msgid "Witaj,"
 msgstr "Witaj,"
 
-#: templates/user.html:34
+#: templates/user.html:27
 msgid "Kod jednorazowy:"
 msgstr "Kod jednorazowy:"
 
-#: templates/user.html:37
+#: templates/user.html:30
 msgid "Kod rejestracji karty:"
 msgstr "Kod rejestracji karty:"
+
+#~ msgid "password"
+#~ msgstr "password"
 

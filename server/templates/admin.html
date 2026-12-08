@@ -100,7 +100,7 @@
                 <td>
                     {% if user.type != 'A' %}
                     <form action="/userdelete/{{user.id}}">
-                        <input type="submit" value="Usuń"/>
+                        <input type="submit" value="{{_('Usuń')}}"/>
                     </form>
                     {% else %}
                     <input type="button" value="{{_('Usuń')}}" title="{{_('Nie można usunąć innych administratorów!')}}" disabled/>
@@ -149,7 +149,7 @@
                 <td>{{ ah.start_hour_formatted }} - {{ ah.end_hour_formatted }}</td>
                 <td>
                     <form action="/permsdelete/{{ah.id}}">
-                        <input type="submit" value="Usuń"/>
+                        <input type="submit" value="{{_('Usuń')}}"/>
                     </form>
                 </td>
             </tr>
